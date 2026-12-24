@@ -1,0 +1,445 @@
+{
+  "app": {
+    "loading": "Carregando…",
+    "subtitle": "Chat de IA dentro do Grafana. O assistente lê o Grafana com as permissões de cada usuário."
+  },
+  "assistant": {
+    "close": "Fechar",
+    "link": {
+      "dashboard": "Perguntar sobre este dashboard",
+      "panel": "Perguntar à IA sobre este painel",
+      "panel-description": "Perguntar ao Ark AI Assistant sobre este painel"
+    },
+    "narrow": "Estreitar",
+    "settings": "Provedor e modelo",
+    "title": "Ark AI Assistant",
+    "wide": "Alargar"
+  },
+  "change": {
+    "add": {
+      "inside": "Painéis novos no fim de \"{{place}}\", onde o dashboard termina:",
+      "lead": "Painéis novos no fim do dashboard:",
+      "variables": "Os painéis copiados trazem estas variáveis para o dashboard: {{names}}."
+    },
+    "after": "Depois",
+    "after-label": "Depois: {{panel}}",
+    "applied-note": "Salvo como versão {{version}}. Se o dashboard estiver aberto, recarregue-o para ver a mudança. Para desfazer, restaure a versão anterior no histórico de versões do dashboard.",
+    "apply": "Aplicar mudança",
+    "before": "Antes",
+    "before-label": "Antes: {{panel}}",
+    "edit": {
+      "lead": "Painel \"{{panel}}\":"
+    },
+    "error": {
+      "changed": "\"{{title}}\" foi alterado depois que esta prévia foi preparada, então nada foi salvo. Peça ao assistente para preparar a mudança de novo.",
+      "forbidden": "Você não tem permissão para salvar mudanças em \"{{title}}\"."
+    },
+    "field": {
+      "description": "Descrição",
+      "query": "Consulta",
+      "thresholds": "Limites",
+      "title": "Título",
+      "unit": "Unidade",
+      "visualization": "Tipo de gráfico"
+    },
+    "none": "nenhum",
+    "note": "Muda \"{{title}}\" para todos que o usam, e é salvo com as suas próprias permissões. A versão anterior fica no histórico de versões do dashboard.",
+    "preview": {
+      "changed": "O dashboard foi alterado depois que esta prévia foi preparada."
+    },
+    "state": {
+      "applied": "Alterado",
+      "draft": "Mudança, ainda não aplicada"
+    },
+    "version-message": {
+      "add": "Ark AI Assistant: painéis novos: {{panels}}",
+      "edit": "Ark AI Assistant: alterou o painel \"{{panel}}\""
+    }
+  },
+  "chat": {
+    "empty": {
+      "add-mine": "Adicionar meu provedor",
+      "admin": "Adicione um provedor global na configuração do plugin.",
+      "configuration": "Configuração",
+      "personal": "Você também pode adicionar seu próprio provedor.",
+      "title": "Ainda não há nenhum provedor de IA disponível para você",
+      "user": "Peça a um administrador para adicionar um provedor global."
+    },
+    "history": "Histórico",
+    "image-removed": "imagem removida",
+    "input-label": "Mensagem",
+    "input-placeholder": "Faça uma pergunta (Enter envia, Shift+Enter quebra a linha)",
+    "left-not-saved": "O assistente não conseguiu salvar a sua última conversa por completo",
+    "link": {
+      "alert": "Abrir alerta",
+      "logs": "Abrir logs",
+      "new-tab": "(abre em uma nova aba)",
+      "trace": "Abrir trace"
+    },
+    "load-error": "Não foi possível carregar o assistente",
+    "log": "Conversa",
+    "model": "Modelo",
+    "model-placeholder": "Escolha ou digite um modelo",
+    "new": "Nova conversa",
+    "not-saved": "Esta conversa não está sendo salva",
+    "notice": {
+      "too-many-steps": "Interrompido após passos demais.",
+      "tool-limit": "O limite de chamadas de ferramentas para esta pergunta foi atingido."
+    },
+    "own-providers": {
+      "error": "Não foi possível carregar os seus provedores",
+      "retry": "Tentar de novo",
+      "unavailable": "O provedor que você usou por último não está disponível. Escolha outro."
+    },
+    "previous-not-saved": "A conversa anterior não foi salva por completo",
+    "provider": "Provedor",
+    "provider-placeholder": "Escolha um provedor",
+    "request-failed": "A requisição falhou",
+    "role": {
+      "assistant": "Assistente:",
+      "you": "Você:"
+    },
+    "save": "Salvar conversa",
+    "save-again": "Tentar de novo",
+    "save-not-ready": "Para salvar conversas, abra a configuração e confira a chave de armazenamento",
+    "save-title": "Desligado: temporária, some ao sair da página ou recarregar. Ligado: fica cifrada no Grafana, onde outros usuários não conseguem abri-la.",
+    "saved-apart": "Esta conversa foi alterada ou excluída em outra janela, por isso foi salva de novo, como uma segunda conversa.",
+    "saving-off": "O administrador desligou o salvamento: o que você acrescentar a esta conversa não fica guardado.",
+    "scope": {
+      "global": "global",
+      "personal": "pessoal"
+    },
+    "screen": {
+      "clear": "Perguntar sobre o dashboard inteiro",
+      "dashboard": "Vendo {{dashboard}}",
+      "panel": "Sobre o painel {{panel}}"
+    },
+    "send": "Enviar",
+    "stop": "Parar",
+    "suggestions": {
+      "dashboard-abnormal": "Há algo anormal neste dashboard?",
+      "dashboard-summary": "Resuma o que este dashboard mostra agora.",
+      "dashboards": "Quais dashboards eu posso acessar?",
+      "datasources": "Quais fontes de dados estão disponíveis para mim?",
+      "panel-abnormal": "Há algo anormal neste painel?",
+      "panel-explain": "Explique este painel e os valores atuais.",
+      "summary": "Resuma o que o dashboard principal mostra."
+    },
+    "thinking": "Pensando…",
+    "tokens": "{{total}} tokens",
+    "tokens-title": "Tokens usados nesta conversa",
+    "tool": {
+      "done": "Concluída:",
+      "failed": "Falhou:",
+      "result": "Resultado de {{tool}}",
+      "running": "Executando:"
+    },
+    "tools": "Ferramentas do Grafana",
+    "tools-none": "O administrador não ativou nenhuma ferramenta",
+    "tools-tooltip": "Somente leitura, com as suas permissões: {{tools}}",
+    "unverified-values": "Confira antes de usar. Não foi possível confirmar com os dados do Grafana: {{values}}.",
+    "welcome": {
+      "by": "As respostas são geradas por {{provider}}.",
+      "by-selected": "As respostas são geradas pelo provedor que você selecionar.",
+      "limits": "O assistente vê apenas o que você pode ver e não altera nada no Grafana sem o seu clique.",
+      "title": "Pergunte sobre seus dashboards, métricas, logs e alertas"
+    }
+  },
+  "config": {
+    "config-error": "A configuração salva tem problemas",
+    "global": {
+      "add": "Adicionar provedor",
+      "description": "Compartilhados com todos os usuários que têm o papel mínimo. As chaves de API ficam cifradas pelo Grafana e só o backend do plugin as usa; os usuários nunca as veem.",
+      "title": "Provedores globais"
+    },
+    "history": {
+      "description": "Toda conversa é temporária até o usuário ligar \"Salvar conversa\". As salvas são cifradas, incluem os dados do Grafana lidos para as respostas e não podem ser abertas por outros usuários. Elas ficam no banco de dados do Grafana, onde uma conversa pode ocupar cerca de 20 vezes o tamanho dela, porque o Grafana guarda versões antigas. Com esta opção desligada, os usuários ainda podem abrir e excluir o que já salvaram.",
+      "enabled": "Permitir que os usuários salvem conversas",
+      "title": "Conversas salvas"
+    },
+    "instructions": {
+      "description": "Nomes, valores normais e passos para investigar um problema. É enviado ao provedor de IA a cada pergunta. Não escreva senhas aqui: os usuários deste Grafana podem ler.",
+      "example": "- pve1 e pve2 são os hosts do Proxmox; nas01 é o armazenamento.\n- Os backups rodam das 02:00 às 04:00, então uso alto de disco é normal nesse período.\n- Se um container cair, verifique primeiro a memória do host dele.",
+      "label": "O que ele deve saber sobre este ambiente",
+      "title": "Instruções para o assistente"
+    },
+    "limits": {
+      "concurrent": "Requisições simultâneas",
+      "conversations": "Conversas salvas",
+      "conversations-description": "Padrão 100, no máximo 1000. Ficam no banco de dados do Grafana",
+      "default": "padrão",
+      "default-value": "Padrão {{value}}",
+      "ollama-context": "Contexto do Ollama (tokens)",
+      "ollama-context-description": "Padrão 8192. Valores maiores leem dashboards maiores, mas usam mais memória da GPU",
+      "output-tokens": "Máx. de tokens de saída",
+      "rpm": "Requisições por minuto",
+      "timeout": "Tempo limite (segundos)",
+      "title": "Limites (por usuário)",
+      "tool-rounds": "Rodadas de ferramentas por pergunta"
+    },
+    "page-title": "Configuração",
+    "personal": {
+      "description": "Cada usuário pode adicionar até {{total}} provedores com chaves de API próprias, que os outros usuários não podem usar. As chaves são cifradas e ficam no banco de dados do Grafana.",
+      "enabled": "Permitir que os usuários adicionem seus próprios provedores",
+      "generate-key": "Gerar chave",
+      "key-configured": "Configurada",
+      "key-generated": "Nova chave gerada (gravada ao salvar)",
+      "key-missing": "Não configurada",
+      "ollama-hosts": "Hosts Ollama permitidos",
+      "ollama-hosts-description": "host ou host:porta, ex.: 192.168.1.50:11434. Sem a porta, todas as portas do host são permitidas. Qualquer outro é recusado (proteção contra SSRF).",
+      "ollama-hosts-placeholder": "Digite um host e pressione Enter",
+      "replace-key": "Trocar chave",
+      "storage-error": "Armazenamento não está pronto",
+      "storage-key": "Chave de armazenamento",
+      "storage-key-description": "Chave AES-256 que cifra as chaves de API pessoais e as conversas salvas. Se ela for perdida ou trocada, o que está guardado não pode mais ser lido.",
+      "title": "Provedores pessoais"
+    },
+    "provider": {
+      "api-key": "Chave de API",
+      "api-key-cloud": "Guardada cifrada pelo Grafana; nunca mostrada aos usuários",
+      "api-key-ollama": "Só para um proxy com autenticação",
+      "base-url": "URL base",
+      "base-url-cloud": "Opcional; vazio usa a API pública",
+      "base-url-error": "Use uma URL http:// ou https://",
+      "base-url-ollama": "Obrigatório, ex.: http://192.168.1.50:11434",
+      "enabled": "Ativo",
+      "hint-key": "Informe a chave de API para carregar os modelos",
+      "hint-url": "Informe a URL base para carregar os modelos",
+      "id": "ID",
+      "kind": "Provedor",
+      "min-role": "Papel mínimo",
+      "name": "Nome",
+      "remove": "Remover",
+      "test": "Testar",
+      "test-tooltip": "Testa a configuração salva"
+    },
+    "role": {
+      "admin": "Admin",
+      "editor": "Editor",
+      "viewer": "Viewer"
+    },
+    "save": "Salvar configuração",
+    "save-error": "Não foi possível salvar",
+    "saving": "Salvando…",
+    "storage": {
+      "description": "Necessário para provedores pessoais e para conversas salvas.",
+      "title": "Armazenamento cifrado"
+    },
+    "test": {
+      "failed": "Falhou: {{error}}",
+      "ok_one": "OK: {{count}} modelo",
+      "ok_many": "OK: {{count}} modelos",
+      "ok_other": "OK: {{count}} modelos",
+      "running": "Testando…"
+    },
+    "tools": {
+      "add-to-dashboard": "Preparar painéis novos para dashboards existentes (o usuário confirma cada mudança)",
+      "adds-own": "Salvo com as permissões do usuário, como uma nova versão do dashboard. Cada painel novo é a cópia de um painel que o usuário pode ler, ou uma consulta PromQL ou LogQL",
+      "create-dashboard": "Preparar novos dashboards (o usuário confirma cada um)",
+      "creates-own": "Salvos com as permissões do usuário, em uma pasta \"{{folder}} - nome do usuário\" que só esse usuário e os administradores conseguem abrir",
+      "data-to-cloud": "Permitir ferramentas de dados com provedores em nuvem",
+      "data-to-cloud-description": "Desligado, as ferramentas de métricas, logs e alertas só são oferecidas com modelos que rodam no seu próprio servidor Ollama. Os modelos de nuvem do Ollama contam como nuvem. As ferramentas de metadados de dashboards e fontes de dados são sempre oferecidas quando ativas.",
+      "description": "As ferramentas só leem, e rodam no navegador do usuário com as permissões do próprio usuário no Grafana. Os resultados são enviados ao provedor de IA selecionado. As três últimas preparam algo que só o clique do usuário salva.",
+      "edit-panel": "Preparar mudanças em painéis de dashboards existentes (o usuário confirma cada mudança)",
+      "edits-own": "Salvo com as permissões do usuário, como uma nova versão do dashboard. Só título, descrição, tipo de gráfico, unidade, limites e uma consulta que seja PromQL ou LogQL",
+      "get-dashboard": "Ler a estrutura do dashboard (painéis e consultas)",
+      "get-panel-data": "Ler os valores dos painéis (qualquer fonte de dados)",
+      "investigate": "Investigar alertas e erros (segue alerta, logs e traces)",
+      "list-alert-rules": "Listar regras de alerta e seu estado",
+      "list-dashboards": "Listar dashboards",
+      "list-datasources": "Listar fontes de dados",
+      "list-metrics": "Listar nomes de métricas e rótulos (Prometheus e Loki)",
+      "min-role": "Papel mínimo",
+      "min-role-description": "O menor papel que recebe isto do assistente. Não concede permissões: o Grafana continua decidindo o que cada usuário pode salvar.",
+      "no-values": "Ele encontra dashboards e descreve os painéis, mas não responde perguntas como \"quanto de CPU está em uso?\". Para isso, ative \"Ler os valores dos painéis\".",
+      "no-values-title": "O assistente ainda não consegue ler valores",
+      "query-loki": "Escrever e executar consultas no Loki (linhas de log)",
+      "query-prometheus": "Escrever e executar consultas no Prometheus",
+      "sends-data": "Envia dados ao provedor",
+      "title": "Ferramentas do Grafana"
+    },
+    "validate": {
+      "default-not-allowed": "Provedor \"{{id}}\": o modelo padrão precisa estar entre os modelos permitidos.",
+      "duplicate": "ID de provedor duplicado: \"{{id}}\".",
+      "id": "O ID do provedor \"{{id}}\" deve usar letras minúsculas, dígitos e hífens (máx. 40).",
+      "name": "O provedor \"{{id}}\" precisa de um nome.",
+      "ollama-url": "O provedor \"{{id}}\" (Ollama) precisa de uma URL base."
+    }
+  },
+  "dashboard": {
+    "create": "Criar dashboard",
+    "delete": "Excluir dashboard",
+    "delete-body": "Excluir \"{{title}}\" para todos? As alterações feitas nele no Grafana também serão perdidas.",
+    "delete-confirm": "Excluir",
+    "error": {
+      "delete-forbidden": "Você não tem permissão para excluir \"{{title}}\".",
+      "folder-create": "Você não tem permissão para criar pastas no Grafana, então a sua pasta \"{{folder}}\" não pôde ser criada. Peça a um administrador a permissão para criar pastas.",
+      "folder-private": "Não foi possível tornar privada a sua pasta \"{{folder}}\", então nada foi salvo. Peça a um administrador que verifique as permissões dela.",
+      "moved": "\"{{title}}\" foi movido para outra pasta. Exclua-o por lá se não precisar mais dele.",
+      "save-forbidden": "Você não tem permissão para criar dashboards na pasta \"{{folder}}\".",
+      "stale": "Este rascunho não corresponde mais ao Grafana, ou você não pode ler parte dele. Peça ao assistente para prepará-lo de novo. ({{detail}})"
+    },
+    "open": "Abrir dashboard",
+    "own-folder-note": "Vai para a sua pasta \"{{folder}}\": só você e os administradores conseguem abri-la.",
+    "panel": {
+      "copy": "cópia de {{source}}",
+      "empty": "sem dados na última hora",
+      "query": "Consulta"
+    },
+    "preview": {
+      "chart": "Gráfico de {{title}}",
+      "empty": "Sem dados neste período.",
+      "error": "Não foi possível carregar a prévia deste painel.",
+      "hide": "Ocultar gráficos",
+      "loading": "Carregando a prévia…",
+      "plain": "Mostrado em linhas: o Grafana não conseguiu desenhar este painel aqui. O dashboard vai mostrá-lo normalmente.",
+      "rows": "Dados de {{title}}",
+      "show": "Mostrar gráficos",
+      "unavailable": "Não foi possível desenhar a prévia."
+    },
+    "state": {
+      "created": "Criado",
+      "draft": "Prévia, ainda não criado"
+    },
+    "temporary-note": "Esta conversa é temporária. Salve-a para encontrar este dashboard por ela depois.",
+    "version-message": "Criado com o Ark AI Assistant"
+  },
+  "error": {
+    "admin-only": "Somente um administrador pode fazer isso.",
+    "choose-model": "Escolha um modelo.",
+    "concurrent": "Outra resposta sua ainda está em andamento. Aguarde ou interrompa.",
+    "conversation-gone": "Esta conversa foi excluída, ou nunca chegou a ser salva por inteiro. Você pode excluí-la da lista.",
+    "conversation-size": "Esta conversa é longa demais para ser salva. Comece uma nova.",
+    "grafana-denied": "O Grafana negou: seu usuário não tem permissão para isso.",
+    "grafana-missing": "O Grafana não encontrou. Pode ter sido excluído, ou você não pode vê-lo.",
+    "history-full": "Seu histórico está cheio (limite: {{total}}). Exclua conversas antigas para salvar novas.",
+    "internal": "O assistente falhou. Um administrador encontra a causa no log do Grafana.",
+    "key-again": "O endereço mudou. Informe a chave de API de novo.",
+    "key-required": "Este provedor precisa de uma chave de API.",
+    "key-to-list": "Informe a chave de API para listar os modelos.",
+    "model-not-allowed": "O administrador não permite este modelo neste provedor.",
+    "name": "Informe um nome de até 100 caracteres.",
+    "network": "O Grafana não respondeu. Tente de novo em instantes e, se continuar, verifique a sua conexão.",
+    "no-key": "Este provedor ainda não tem chave de API.",
+    "no-role": "Seu usuário não tem papel nesta organização, por isso não pode usar o assistente.",
+    "ollama-host": "O administrador não permite este endereço do Ollama.",
+    "ollama-url": "O Ollama precisa de uma URL base.",
+    "other-user": "Agora outro usuário está no Grafana neste navegador, ou o seu login foi alterado. Se for outro usuário, entre de novo em outra aba e tente de novo aqui. Se o seu login foi alterado, copie o que precisa antes de recarregar a página: o que não foi salvo se perde.",
+    "personal-not-ready": "Os provedores pessoais não podem ser usados agora: o armazenamento do plugin não está pronto. Fale com um administrador.",
+    "personal-off": "O administrador desativou os provedores pessoais.",
+    "provider": "O provedor de IA respondeu com erro: {{detail}}",
+    "provider-gone": "Este provedor não existe mais. Escolha outro.",
+    "provider-unreadable": "Este provedor não pode ser aberto: a chave de armazenamento do plugin ou o seu login foi alterado. Informe a chave de API dele de novo em \"My providers\".",
+    "providers-full": "Você já tem {{total}} provedores. Exclua um para adicionar outro.",
+    "rate": "Muitas perguntas em um minuto. Aguarde um instante e tente de novo.",
+    "saving-off": "O administrador desligou o salvamento de conversas. O que já foi salvo continua no seu histórico.",
+    "session": "Sua sessão terminou. Entre no Grafana de novo.",
+    "settings-unreadable": "As configurações do plugin não podem ser lidas, e por isso nada pode ser salvo nem aberto. A primeira mensagem na página de configuração do plugin diz o que está errado.",
+    "sign-in-to-save": "Para salvar, entre no Grafana com um usuário seu.",
+    "storage-conflict": "Isto foi alterado em outra janela. Tente de novo.",
+    "storage-key-invalid": "A chave de armazenamento não é válida: ela precisa ter 32 bytes em base64. Até ser corrigida, nada pode ser salvo nem aberto. Se a chave vem de um arquivo de provisionamento, corrija-a nele e reinicie o Grafana. Se não, pressione \"Trocar chave\" e salve.",
+    "storage-key-missing": "O plugin está sem chave de armazenamento, e por isso nada pode ser salvo nem aberto. Se ele já teve uma, procure antes por \"Failed to decrypt\" no log do Grafana: ele pode só não estar conseguindo lê-la agora, e uma chave nova torna ilegível o que está guardado.",
+    "storage-not-ready": "As conversas não podem ser salvas nem abertas agora: o armazenamento do plugin não está pronto. Fale com um administrador.",
+    "storage-refused": "O Grafana recusou o acesso aos seus dados. A sua sessão pode ter terminado, ou alguém entrou com outro usuário neste navegador. Entre de novo em outra aba, volte e tente de novo: recarregar esta página perde o que não foi salvo.",
+    "storage-size": "Isto é grande demais para ser salvo. Comece uma nova conversa.",
+    "too-large": "Esta conversa é longa demais para ser enviada. Comece uma nova.",
+    "user-storage": "O Grafana não conseguiu ler ou alterar os seus dados (HTTP {{status}}). Tente de novo em instantes. Se continuar, fale com um administrador."
+  },
+  "history": {
+    "back": "Voltar à conversa",
+    "cancel": "Cancelar",
+    "dashboards": "dashboards: {{total}}",
+    "delete": "Excluir conversa",
+    "delete-both": "Excluir conversa e dashboards",
+    "delete-dashboards": "Estes dashboards foram criados nela. Selecione os que também devem ser excluídos, para todos:",
+    "delete-edited": "Foi editado depois de criado.",
+    "delete-failed": "A exclusão não foi concluída",
+    "delete-moved": "Foi movido para outra pasta, por isso permanece.",
+    "delete-named": "Excluir conversa: {{title}}",
+    "delete-no-access": "Você não tem acesso a ele, por isso permanece.",
+    "delete-question": "Excluir \"{{title}}\" do seu histórico?",
+    "delete-stays-open": "Ela continua na tela como conversa temporária até você sair dela.",
+    "delete-unlisted": "Não é possível listar aqui os dashboards criados nela. Eles permanecem no Grafana.",
+    "delete-unreadable": "Esta conversa não pode mais ser aberta. Excluir?",
+    "empty": "Nenhuma conversa salva ainda. Ligue \"Salvar conversa\" em uma conversa para encontrá-la aqui depois.",
+    "error": "Não foi possível ler o histórico",
+    "none": "Você não tem conversas salvas.",
+    "open-error": "Não foi possível abrir a conversa",
+    "saving-off": "O administrador desligou o salvamento. O que você salvou antes ainda pode ser aberto e excluído.",
+    "unreadable": "Não pode ser aberta: a chave de armazenamento do plugin ou o seu login foi alterado.",
+    "untitled": "Sem título"
+  },
+  "models": {
+    "allowed": {
+      "description": "Vazio permite todos os modelos do provedor",
+      "label": "Modelos permitidos",
+      "placeholder": "Todos os modelos"
+    },
+    "default": {
+      "description": "Usado quando o usuário não escolhe outro",
+      "label": "Modelo padrão",
+      "placeholder": "Selecione ou digite um modelo"
+    },
+    "empty": "O provedor não retornou modelos. Você ainda pode digitar o ID de um modelo.",
+    "error": "Não foi possível listar os modelos: {{error}}",
+    "loading": "Carregando modelos…"
+  },
+  "provider-url": {
+    "plain-http": "Este endereço começa com http://, então as perguntas, as respostas e a chave de API passam sem criptografia. Use-o só dentro de uma rede em que você confia."
+  },
+  "providers": {
+    "add": "Adicionar provedor",
+    "card": {
+      "delete": "Excluir",
+      "edit": "Editar",
+      "key-set": "chave definida",
+      "no-key": "sem chave",
+      "no-model": "sem modelo padrão",
+      "test": "Testar",
+      "unusable": "Não pode ser usado: a chave de armazenamento do plugin foi trocada. Edite este provedor e informe a chave de API dele de novo."
+    },
+    "delete": {
+      "failed": "A exclusão não foi concluída",
+      "not-revoked": "Excluir aqui não revoga a chave de API. Se você não precisa mais dela, revogue-a no serviço de IA.",
+      "question": "Excluir \"{{name}}\" dos seus provedores?",
+      "title": "Excluir provedor"
+    },
+    "description": "Provedores com chaves de API suas, que os outros usuários não podem usar. As chaves são cifradas no servidor do Grafana e nunca mais são mostradas.",
+    "disabled": {
+      "body": "Um administrador pode ativá-los na configuração do plugin.",
+      "title": "Os provedores pessoais estão desativados"
+    },
+    "edit": {
+      "allowed-hosts": "Hosts permitidos: {{hosts}}",
+      "api-key": "Chave de API",
+      "api-key-cloud": "Cifrada no servidor do Grafana e nunca mais mostrada.",
+      "api-key-ollama": "Só se o seu Ollama estiver atrás de um proxy com autenticação.",
+      "cancel": "Cancelar",
+      "hint-key": "Informe a chave de API para carregar os modelos",
+      "hint-url": "Informe a URL do Ollama para carregar os modelos",
+      "kind": "Provedor",
+      "name": "Nome",
+      "no-hosts": "O administrador ainda não permitiu nenhum host Ollama.",
+      "ollama-url": "URL do Ollama",
+      "save": "Salvar",
+      "save-error": "Não foi possível salvar",
+      "saving": "Salvando…",
+      "title-add": "Adicionar provedor",
+      "title-edit": "Editar provedor"
+    },
+    "error": "Erro",
+    "only-delete": "O que você adicionou antes continua gravado. Você pode excluir aqui.",
+    "storage": {
+      "body": "O armazenamento do plugin não está pronto. Fale com um administrador.",
+      "title": "O armazenamento de provedores pessoais não está pronto"
+    },
+    "test": {
+      "failed": "Falhou: {{error}}",
+      "ok_one": "OK: {{count}} modelo disponível",
+      "ok_many": "OK: {{count}} modelos disponíveis",
+      "ok_other": "OK: {{count}} modelos disponíveis",
+      "running": "Testando…"
+    },
+    "title": "Meus provedores"
+  }
+}

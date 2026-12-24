@@ -1,0 +1,122 @@
+name: 🐛 Bug Report
+description: Report a reproducible bug in Ark AI Assistant
+title: 'bug: <short description>'
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! 🙏
+
+        Before submitting, please:
+        - Search [existing issues](https://github.com/Tooark/grafana-ark-ai-assistant/issues?q=is%3Aissue) to avoid duplicates.
+        - If this is a **security vulnerability**, **do not** report it here — see [SECURITY.md](https://github.com/Tooark/grafana-ark-ai-assistant/security/policy) for the private disclosure process. A user seeing through the assistant what Grafana would not show them is a vulnerability.
+        - **Remove every API key, token, internal host name and real data** from what you paste. The plugin never logs keys or prompts, but your own copy of a Grafana log, a query or an answer may contain them.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear and concise description of what the bug is.
+      placeholder: 'When I do X, I expected Y but got Z.'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected area
+      description: Which part of the plugin is affected?
+      options:
+        - 'Chat page'
+        - 'Assistant window on a dashboard'
+        - 'Configuration page (global providers, tools, limits)'
+        - 'My providers (personal providers)'
+        - 'A provider: Anthropic, OpenAI, Gemini, OpenRouter or Ollama'
+        - 'A tool that reads Grafana (dashboards, panels, metrics, logs, alerts, investigate)'
+        - 'Creating a dashboard, adding panels or changing a panel'
+        - 'Saved conversations'
+        - 'Translations'
+        - 'Installation, packaging or signing'
+        - 'Documentation'
+        - 'Other / Not sure'
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps that reproduce the issue. For a wrong answer, include the question you asked and which tools the chat showed as used — with real names and values removed.
+      placeholder: |
+        1. Open a dashboard and the assistant window
+        2. Ask "..."
+        3. The chat shows the tool `get_panel_data`, then the error "..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened? Include error messages and logs in code blocks, with secrets removed.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: The version shown in Administration → Plugins → Ark AI Assistant, or the commit you built.
+      placeholder: '0.1.0 (or commit abc1234)'
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: The Grafana version and the AI provider and model matter for most bugs. Use the placeholder format.
+      placeholder: |
+        - Grafana: 13.2.4 OSS (or Enterprise), installed with Docker / apt / a container (LXC)
+        - Server: Linux amd64 (or arm64)
+        - AI provider and model: Ollama qwen2.5:7b / Anthropic claude-... / OpenAI gpt-...
+        - Global or personal provider
+        - Your role in Grafana: Viewer / Editor / Admin
+        - Data source of the panel, when it matters: Prometheus / Loki / PostgreSQL / ...
+        - Browser: Firefox 130 / Chrome 130, theme dark/light, language EN / pt-BR / es-ES
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / screenshots
+      description: |
+        Paste the lines of the Grafana server log that mention `tooark-arkaiassistant-app`, or the browser console, or attach screenshots.
+        **Remove keys, tokens, host names and real data first.**
+      render: shell
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I searched existing issues and confirmed this is not a duplicate.
+          required: true
+        - label: This is **not** a security vulnerability (those go to [SECURITY.md](https://github.com/Tooark/grafana-ark-ai-assistant/security/policy)).
+          required: true
+        - label: I did **not** paste an API key, a token, an internal host name or real data above.
+          required: true
+        - label: I am willing to help diagnose / test a fix if needed.
+          required: false

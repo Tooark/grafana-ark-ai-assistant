@@ -1,0 +1,13 @@
+version: '2'
+linters:
+  exclusions:
+    paths:
+      - node_modules
+    rules:
+      # O SDK marcou PluginContext.OrgID como obsoleto em favor de Namespace. A chave
+      # do armazenamento por usuário (pkg/auth) é feita com o ID da organização: trocar
+      # o campo muda essa chave e deixa para trás o que já foi salvo, então a troca
+      # precisa de uma migração própria.
+      - linters:
+          - staticcheck
+        text: 'SA1019: .*PluginContext\)\.OrgID is deprecated'

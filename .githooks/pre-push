@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# =============================================================================
+# Tooark — pre-push hook: the gate a private repository does not get from
+# GitHub. On the Free plan a private repository has no branch protection, so
+# this is where the rules of the default branch are held; in a public one the
+# ruleset holds them and this only fails earlier.
+#
+#   1. The default branch is never deleted, rewritten or pushed to directly.
+#      Class A is the exception for the release commit that `make release`
+#      creates ("chore(release): ...").
+#   2. Version tags: class B never pushes one (the release workflow creates
+#      it); classes A and C only push one that sits on the default branch.
+#   3. Commit policy (Conventional Commits + DCO) over the commits pushed.
+#   4. CHECK_CMD from .repo-policy: the same command the ci check runs.
+#
+# Skip the checks of step 4:  TOOARK_SKIP_CHECKS=1 git push
+# Skip everything:            git push --no-verify   (the audit will show it)
+# =============================================================================
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+policy() { bash scripts/repo-policy.sh get "$@"; }
+die() {
+  printf 'pre-push: %s\n' "$*" >&2
+  exit 1
+}
+
+remote="${1:-origin}"
+# The null object ID is as long as the hash of the repository: 40 zeros with
+# SHA-1, 64 with SHA-256. (The Tooark kit assumes SHA-1; this repository is
+# SHA-256.)
+case "$(git rev-parse --show-object-format 2>/dev/null)" in
+  sha256) zero="$(printf '%064d' 0)" ;;
+  *) zero="$(printf '%040d' 0)" ;;
+esac
+class="$(policy RELEASE_CLASS)"
+default="$(policy DEFAULT_BRANCH main)"
+protect="$(policy PROTECT_DEFAULT_BRANCH 1)"
+prefix="$(policy TAG_PREFIX v)"
+check_cmd="$(policy CHECK_CMD)"
+base=""
+head=""
+
+# stdin: <local ref> <local oid> <remote ref> <remote oid>, one line per ref.
+while read -r local_ref local_oid remote_ref remote_oid; do
+  [ -n "${local_ref:-}" ] || continue
+
+  case "$remote_ref" in
+    "refs/heads/$default")
+      [ "$protect" = "1" ] || continue
+      [ "$local_oid" != "$zero" ] || die "refusing to delete $default"
+      # A repository being created has no default branch on the remote yet.
+      [ "$remote_oid" != "$zero" ] || continue
+      git merge-base --is-ancestor "$remote_oid" "$local_oid" 2>/dev/null ||
+        die "refusing to rewrite $default (the push is not a fast-forward)"
+      subjects="$(git log --format=%s "$remote_oid..$local_oid")"
+      if [ "$class" = "A" ] && ! grep -qvE '^chore\(release\): ' <<<"$subjects"; then
+        continue
+      fi
+      die "refusing a direct push to $default: open a pull request." \
+        "(${class:+class $class; }only a class A release commit goes straight in)"
+    ;;
+    refs/tags/*)
+      tag="${remote_ref#refs/tags/}"
+      [ "$local_oid" != "$zero" ] || die "refusing to delete the tag $tag: a published tag is never removed"
+      case "$tag" in
+        "$prefix"[0-9]*.[0-9]*.[0-9]*)
+          [ "$class" != "B" ] ||
+            die "class B: nobody pushes a version tag; merge the version bump and the release workflow tags it"
+          commit="$(git rev-parse "$local_oid^{commit}")"
+          if git rev-parse --verify --quiet "refs/remotes/$remote/$default" >/dev/null &&
+            ! git merge-base --is-ancestor "$commit" "refs/remotes/$remote/$default" &&
+            ! git merge-base --is-ancestor "$commit" "refs/heads/$default" 2>/dev/null; then
+            die "the tag $tag is not on $default: a version is only cut from the default branch"
+          fi
+        ;;
+      esac
+    ;;
+    refs/heads/*)
+      [ "$local_oid" != "$zero" ] || continue
+      head="$local_oid"
+      if [ "$remote_oid" = "$zero" ]; then
+        base="$(git merge-base "$local_oid" "refs/remotes/$remote/$default" 2>/dev/null || true)"
+      else
+        base="$remote_oid"
+      fi
+    ;;
+  esac
+done
+
+if [ -n "$base" ] && [ -n "$head" ]; then
+  bash scripts/repo-policy.sh range "$base" "$head" || die "commit policy failed (see above)"
+fi
+
+if [ -z "$head" ] || [ -z "$check_cmd" ]; then
+  exit 0
+fi
+if [ "${TOOARK_SKIP_CHECKS:-0}" = "1" ]; then
+  echo "pre-push: TOOARK_SKIP_CHECKS=1, skipping: $check_cmd" >&2
+  exit 0
+fi
+echo "pre-push: running $check_cmd" >&2
+# The hook's stdin is the ref list, already read; give the command a terminal-free one.
+bash -c "$check_cmd" </dev/null || die "$check_cmd failed; fix it, or push with TOOARK_SKIP_CHECKS=1 and say why in the pull request"

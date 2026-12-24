@@ -1,0 +1,47 @@
+# Fontes de dados do ambiente de teste (docker compose up). Os containers estão no docker-compose.yaml.
+apiVersion: 1
+
+datasources:
+  - name: Demo metrics
+    uid: demo-metrics
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      httpMethod: POST
+      timeInterval: 15s
+
+  - name: Demo logs
+    uid: demo-logs
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    jsonData:
+      # O link de uma linha de log para o seu trace. O "$$" é um "$" que o Grafana não troca por variável de ambiente.
+      derivedFields:
+        - name: Trace
+          matcherRegex: 'trace_id=(\w+)'
+          url: '$${__value.raw}'
+          datasourceUid: demo-traces
+
+  - name: Demo traces
+    uid: demo-traces
+    type: tempo
+    access: proxy
+    url: http://tempo:3200
+    jsonData:
+      # O link de volta, de um span para os logs do seu serviço.
+      tracesToLogsV2:
+        datasourceUid: demo-logs
+        spanStartTimeShift: '-5m'
+        spanEndTimeShift: '5m'
+        filterByTraceID: true
+        tags:
+          - key: service.name
+            value: job
+
+  - name: Demo test data
+    uid: demo-testdata
+    type: grafana-testdata-datasource
+    access: proxy

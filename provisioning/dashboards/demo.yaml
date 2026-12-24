@@ -1,0 +1,21 @@
+# Dashboards do ambiente de teste (docker compose up).
+apiVersion: 1
+
+providers:
+  # A pasta das regras de alerta (provisioning/alerting), que o Grafana cria antes. Com um folderUid aqui, seriam duas
+  # pastas com o mesmo nome.
+  - name: demo
+    orgId: 1
+    folder: Ark AI Assistant demo
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards/demo
+
+  # O dev/demo/data.mjs tira dos outros usuários o acesso a esta pasta, o que não dá para fazer por arquivo.
+  - name: demo-costs
+    orgId: 1
+    folder: Costs (Admins only)
+    folderUid: ark-ai-demo-costs
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards/costs

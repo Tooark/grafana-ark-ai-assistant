@@ -1,0 +1,275 @@
+# =============================================================================
+# Ark AI Assistant — Release, class B (version file)
+#
+# A release is the version in package.json reaching main. Every push to main
+# that touches package.json or CHANGELOG.md asks two questions.
+#
+# 1. Did this push name a new version? (job "gate", a few seconds)
+#
+#      yes   the push changed the version in package.json, or it wrote the
+#            "## [X.Y.Z]" changelog section of a version that had none yet
+#            (the first release: package.json said 0.1.0 before the
+#            repository existed).
+#      no    the release job is skipped, and nothing is built or published.
+#
+# 2. Does v<version> already have a tag and a release? (job "verify")
+#
+#      yes   nothing is published.
+#      no    the checks run on this commit. When they pass, the job "release"
+#            builds and packages the plugin, validates it and (when there is a
+#            Grafana access policy token) signs it. Then it tags this commit and
+#            creates the release with the zip and its checksum.
+#
+# The notes of the release are the "## [X.Y.Z]" section of CHANGELOG.md, the
+# English changelog, copied word for word and with nothing added
+# (GENERATE_NOTES=0 in .repo-policy). `bash scripts/release.sh notes` prints
+# them from a clone.
+#
+# Nobody pushes a version tag: merging the pull request that bumps the version
+# is the release, so a version cannot exist without a reviewed commit on main.
+# The second question lives in scripts/release.sh, the file every Tooark
+# repository uses. The plugin is packaged by Grafana's own action, the one its
+# release workflow is built on. The release itself is created here, not by that
+# script: its files are given to GitHub when it is created, because a release
+# that is immutable takes no file afterwards.
+#
+# Two jobs, on purpose. "verify" runs lint, tests and a build, and can only
+# read. Only "release" can write to the repository and see the token that
+# signs. It runs nothing but the build of the package, after "verify", in the
+# environment "release", where a maintainer can be asked to approve it.
+#
+# Order, on purpose: the package first, tag and release last. A failed build,
+# validation or signature leaves no tag behind, and the run can simply be
+# started again.
+#
+# A push that changes the version while CHANGELOG.md has no "## [X.Y.Z]"
+# section for it fails at the first step of the release job and publishes
+# nothing; the push that writes the section releases it.
+#
+# The tag ruleset of the repository must let this workflow CREATE version tags
+# and let nobody update or delete them.
+# =============================================================================
+name: Release
+
+on:
+  push:
+    branches: [main]
+    # The version file and the changelog of the repository; keep in step with
+    # .repo-policy and with the two paths the gate job reads.
+    paths:
+      - 'package.json'
+      - 'CHANGELOG.md'
+  # Skips the first question. Finishes a run that failed halfway.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    # workflow_dispatch offers every branch; only main is ever released.
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      release: ${{ steps.decide.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Compares the two ends of the push. Only reads: the version comes from
+      # the same line of package.json that scripts/release.sh reads.
+      - name: Did this push name a new version?
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          version_at() {
+            git show "$1:package.json" 2>/dev/null |
+              sed -nE 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' | sed -n 1p
+          }
+          has_section() {
+            git show "$1:CHANGELOG.md" 2>/dev/null |
+              awk -v heading="## [$2]" 'index($0, heading) == 1 { found = 1 } END { exit !found }'
+          }
+          answer() {
+            echo "$2"
+            echo "$2" >> "$GITHUB_STEP_SUMMARY"
+            echo "release=$1" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
+          if [ "$EVENT" != "push" ]; then
+            answer true "Started by hand: the release job decides what there is to publish."
+          fi
+
+          now="$(version_at HEAD)"
+          if [ -z "$now" ]; then
+            echo "::error::package.json has no version"
+            exit 1
+          fi
+          # The first push of the branch has nothing before it.
+          if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            answer false "There is no earlier commit to compare with: nothing is released by this push. Version $now is released when its changelog section is written or, if it already has one, by starting this workflow by hand."
+          fi
+
+          before="$(version_at "$BEFORE")"
+          if [ "$now" != "$before" ]; then
+            answer true "package.json went from ${before:-no version} to $now: $now is to be released."
+          fi
+          if has_section HEAD "$now" && ! has_section "$BEFORE" "$now"; then
+            answer true "CHANGELOG.md got the section of $now, which had none: $now is to be released."
+          fi
+          answer false "The version is still $now: nothing to release."
+
+  # What a user installs must have passed the checks on the very commit it was
+  # built from, so they run again here and not only on the pull request.
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: gate
+    if: needs.gate.outputs.release == 'true'
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      state: ${{ steps.plan.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The clone holds no credentials. git asks gh for them, in this step only.
+      - name: Decide whether the version file names a new release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
+        run: bash scripts/release.sh plan
+
+      # --- Toolchain: the same block as in ci.yml -----------------------------
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.plan.outputs.state != 'published'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.plan.outputs.state != 'published'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: steps.plan.outputs.state != 'published'
+        with:
+          go-version-file: go.mod
+      - name: Install dependencies
+        if: steps.plan.outputs.state != 'published'
+        run: pnpm install --frozen-lockfile
+      # ------------------------------------------------------------------------
+      - name: Run CHECK_CMD
+        if: steps.plan.outputs.state != 'published'
+        run: bash -c "$(bash scripts/repo-policy.sh get CHECK_CMD)"
+
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: verify
+    if: needs.verify.outputs.state != 'published'
+    # Settings → Environments → release: who approves, only from main, and the
+    # secret GRAFANA_ACCESS_POLICY_TOKEN. Without those settings the job simply
+    # runs.
+    environment: release
+    # One release at a time, and never cancel one in flight. On the job and not
+    # on the workflow: GitHub keeps a single run waiting per group, and a gate
+    # that answers "no" must never take the place of a release in the queue.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    permissions:
+      contents: write # the tag and the GitHub release
+      id-token: write # OIDC, for the build provenance
+      attestations: write # actions/attest-build-provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Grafana's action sets up Node.js and Go again from these two values
+      # (its own defaults are older than what the plugin needs).
+      - name: Read the toolchain versions
+        id: versions
+        run: |
+          echo "node=$(tr -d 'v[:space:]' < .nvmrc)" >> "$GITHUB_OUTPUT"
+          echo "go=$(sed -nE 's/^go ([0-9.]+).*/\1/p' go.mod)" >> "$GITHUB_OUTPUT"
+
+      # Builds the frontend and the backend for every platform, tests the
+      # backend, signs the plugin when the token exists, writes
+      # <plugin id>-<version>.zip and its .sha1, and runs Grafana's validator
+      # on the zip. The token goes to this step only. Without it the zip is
+      # unsigned: enough for the first submission to the Grafana catalog, where
+      # a plugin is reviewed before it can be signed.
+      - name: Package the plugin
+        id: package
+        uses: grafana/plugin-actions/package-plugin@7b803f9b4b9ce12bff247bfec7dbb7e2d9124601 # package-plugin/v2.0.3
+        with:
+          policy_token: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
+          node-version: ${{ steps.versions.outputs.node }}
+          go-version: ${{ steps.versions.outputs.go }}
+          # The targets of mage. The second one writes THIRD_PARTY_NOTICES.txt,
+          # which has to be there before the plugin is signed.
+          backend-target: buildAll notices
+
+      - name: The archive is the version being released
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          PACKAGED: ${{ steps.package.outputs.plugin-version }}
+        run: |
+          if [ "$PACKAGED" != "$VERSION" ]; then
+            echo "::error::the archive is version $PACKAGED, and package.json says $VERSION"
+            exit 1
+          fi
+
+      # GitHub offers build provenance to public repositories only on the Free
+      # plan, hence the guard.
+      - name: Attest build provenance
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.package.outputs.archive }}
+
+      # Asks again rather than trusting the answer of the job before: the tags
+      # and releases are read at the moment they matter. gh creates a draft,
+      # uploads the two files and publishes it last, so a release without its
+      # files never exists. The links to these files are what the submission
+      # form of the Grafana catalog asks for.
+      - name: Create the tag and the release, with the archive and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+          CHECKSUM: ${{ steps.package.outputs.archive-sha1sum }}
+        run: |
+          plan="$(mktemp)"
+          GITHUB_OUTPUT="$plan" bash scripts/release.sh plan
+          tag="$(sed -n 's/^tag=//p' "$plan")"
+          version="$(sed -n 's/^version=//p' "$plan")"
+          case "$(sed -n 's/^state=//p' "$plan")" in
+            new) options=(--target "$GITHUB_SHA") ;;
+            tagged) options=(--verify-tag) ;;
+            *) exit 0 ;;
+          esac
+          if [[ $version == *-* ]]; then
+            options+=(--prerelease)
+          fi
+          notes="$(mktemp)"
+          bash scripts/release.sh notes > "$notes"
+          gh release create "$tag" "$ARCHIVE" "$CHECKSUM" "${options[@]}" --title "$tag" --notes-file "$notes"

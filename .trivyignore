@@ -1,0 +1,7 @@
+# Vulnerabilities the dependency scan (Trivy, job "scan") accepts, each with
+# its reason and an expiry date. Format: <ID> exp:<yyyy-mm-dd>. When an entry
+# expires the scan fails again and the reason has to be checked again.
+#
+# None is accepted today. Prefer a fixed version: when only another package
+# asks for the vulnerable one, force the fix in `overrides` of
+# pnpm-workspace.yaml.

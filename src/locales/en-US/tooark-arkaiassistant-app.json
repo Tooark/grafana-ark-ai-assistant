@@ -1,0 +1,443 @@
+{
+  "app": {
+    "loading": "Loading…",
+    "subtitle": "AI chat inside Grafana. The assistant reads Grafana with each user's own permissions."
+  },
+  "assistant": {
+    "close": "Close",
+    "link": {
+      "dashboard": "Ask about this dashboard",
+      "panel": "Ask AI about this panel",
+      "panel-description": "Ask Ark AI Assistant about this panel"
+    },
+    "narrow": "Make narrower",
+    "settings": "Provider and model",
+    "title": "Ark AI Assistant",
+    "wide": "Make wider"
+  },
+  "change": {
+    "add": {
+      "inside": "New panels at the end of \"{{place}}\", where the dashboard ends:",
+      "lead": "New panels at the end of the dashboard:",
+      "variables": "The copied panels bring these variables to the dashboard: {{names}}."
+    },
+    "after": "After",
+    "after-label": "After: {{panel}}",
+    "applied-note": "Saved as version {{version}}. If the dashboard is open, reload it to see the change. To undo it, restore the version before in the version history of the dashboard.",
+    "apply": "Apply change",
+    "before": "Before",
+    "before-label": "Before: {{panel}}",
+    "edit": {
+      "lead": "Panel \"{{panel}}\":"
+    },
+    "error": {
+      "changed": "\"{{title}}\" was changed after this preview was prepared, so nothing was saved. Ask the assistant to prepare the change again.",
+      "forbidden": "You may not save changes to \"{{title}}\"."
+    },
+    "field": {
+      "description": "Description",
+      "query": "Query",
+      "thresholds": "Thresholds",
+      "title": "Title",
+      "unit": "Unit",
+      "visualization": "Kind of chart"
+    },
+    "none": "none",
+    "note": "It changes \"{{title}}\" for everyone who uses it, and is saved with your own permissions. The version before stays in the version history of the dashboard.",
+    "preview": {
+      "changed": "The dashboard was changed after this preview was prepared."
+    },
+    "state": {
+      "applied": "Changed",
+      "draft": "Change, not applied yet"
+    },
+    "version-message": {
+      "add": "Ark AI Assistant: new panels: {{panels}}",
+      "edit": "Ark AI Assistant: changed the panel \"{{panel}}\""
+    }
+  },
+  "chat": {
+    "empty": {
+      "add-mine": "Add my provider",
+      "admin": "Add a global provider in the plugin configuration.",
+      "configuration": "Configuration",
+      "personal": "You can also add your own provider.",
+      "title": "No AI provider is available to you yet",
+      "user": "Ask an administrator to add a global provider."
+    },
+    "history": "History",
+    "image-removed": "image removed",
+    "input-label": "Message",
+    "input-placeholder": "Ask a question (Enter to send, Shift+Enter for a new line)",
+    "left-not-saved": "The assistant could not save your last conversation completely",
+    "link": {
+      "alert": "Open alert",
+      "logs": "Open logs",
+      "new-tab": "(opens in a new tab)",
+      "trace": "Open trace"
+    },
+    "load-error": "Could not load the assistant",
+    "log": "Conversation",
+    "model": "Model",
+    "model-placeholder": "Choose or type a model",
+    "new": "New conversation",
+    "not-saved": "This conversation is not being saved",
+    "notice": {
+      "too-many-steps": "Stopped after too many steps.",
+      "tool-limit": "The tool call limit for this question was reached."
+    },
+    "own-providers": {
+      "error": "Could not load your own providers",
+      "retry": "Try again",
+      "unavailable": "The provider you used last is not available. Choose another one."
+    },
+    "previous-not-saved": "The previous conversation was not saved completely",
+    "provider": "Provider",
+    "provider-placeholder": "Choose a provider",
+    "request-failed": "Request failed",
+    "role": {
+      "assistant": "Assistant:",
+      "you": "You:"
+    },
+    "save": "Save conversation",
+    "save-again": "Try again",
+    "save-not-ready": "To save conversations, open the configuration and check the storage key",
+    "save-title": "Off: temporary, gone when you leave or reload the page. On: kept encrypted in Grafana, where other users cannot open it.",
+    "saved-apart": "This conversation was changed or deleted in another window, so it was saved again as a second one.",
+    "saving-off": "The administrator turned off saving: what you add to this conversation is not kept.",
+    "scope": {
+      "global": "global",
+      "personal": "personal"
+    },
+    "screen": {
+      "clear": "Ask about the whole dashboard",
+      "dashboard": "Seeing {{dashboard}}",
+      "panel": "About the panel {{panel}}"
+    },
+    "send": "Send",
+    "stop": "Stop",
+    "suggestions": {
+      "dashboard-abnormal": "Is there anything abnormal in this dashboard?",
+      "dashboard-summary": "Summarize what this dashboard shows now.",
+      "dashboards": "Which dashboards can I access?",
+      "datasources": "Which data sources are available to me?",
+      "panel-abnormal": "Is there anything abnormal in this panel?",
+      "panel-explain": "Explain this panel and its current values.",
+      "summary": "Summarize what the main dashboard shows."
+    },
+    "thinking": "Thinking…",
+    "tokens": "{{total}} tokens",
+    "tokens-title": "Tokens used in this conversation",
+    "tool": {
+      "done": "Done:",
+      "failed": "Failed:",
+      "result": "Result of {{tool}}",
+      "running": "Running:"
+    },
+    "tools": "Grafana tools",
+    "tools-none": "The administrator has not enabled any tool",
+    "tools-tooltip": "They only read, with your permissions: {{tools}}",
+    "unverified-values": "Check before you rely on it: {{values}} could not be confirmed with the Grafana data.",
+    "welcome": {
+      "by": "Answers are generated by {{provider}}.",
+      "by-selected": "Answers are generated by the provider you select.",
+      "limits": "The assistant sees only what you can see, and changes nothing in Grafana without your click.",
+      "title": "Ask about your dashboards, metrics, logs and alerts"
+    }
+  },
+  "config": {
+    "config-error": "The saved configuration has problems",
+    "global": {
+      "add": "Add provider",
+      "description": "Shared by every user with the minimum role. API keys are stored encrypted by Grafana and only used by the plugin backend; users never see them.",
+      "title": "Global providers"
+    },
+    "history": {
+      "description": "Every conversation is temporary until its user turns on \"Save conversation\". Saved ones are encrypted, include the Grafana data read for the answers, and cannot be opened by other users. They are kept in the Grafana database, where one can take about 20 times its size, because Grafana keeps older versions. When this is off, users can still open and delete what they saved.",
+      "enabled": "Let users save conversations",
+      "title": "Saved conversations"
+    },
+    "instructions": {
+      "description": "Names, normal values and steps to investigate a problem. Sent to the AI provider with every question. Do not write passwords here: users of this Grafana can read it.",
+      "example": "- pve1 and pve2 are the Proxmox hosts; nas01 is the storage.\n- Backups run from 02:00 to 04:00, so high disk use is normal then.\n- If a container is down, check the memory of its host first.",
+      "label": "What it should know about this environment",
+      "title": "Instructions for the assistant"
+    },
+    "limits": {
+      "concurrent": "Concurrent requests",
+      "conversations": "Saved conversations",
+      "conversations-description": "Default 100, at most 1000. They are kept in the Grafana database",
+      "default": "default",
+      "default-value": "Default {{value}}",
+      "ollama-context": "Ollama context (tokens)",
+      "ollama-context-description": "Default 8192. Higher values read larger dashboards but use more GPU memory",
+      "output-tokens": "Max output tokens",
+      "rpm": "Requests per minute",
+      "timeout": "Timeout (seconds)",
+      "title": "Limits (per user)",
+      "tool-rounds": "Tool rounds per question"
+    },
+    "page-title": "Configuration",
+    "personal": {
+      "description": "Each user can add up to {{total}} providers with API keys of their own, which other users cannot use. The keys are encrypted and kept in the Grafana database.",
+      "enabled": "Allow users to add their own providers",
+      "generate-key": "Generate key",
+      "key-configured": "Configured",
+      "key-generated": "New key generated (saved on Save)",
+      "key-missing": "Not configured",
+      "ollama-hosts": "Allowed Ollama hosts",
+      "ollama-hosts-description": "host or host:port, e.g. 192.168.1.50:11434. Without a port, every port of the host is allowed. Anything else is refused (SSRF protection).",
+      "ollama-hosts-placeholder": "Add a host and press Enter",
+      "replace-key": "Replace key",
+      "storage-error": "Storage not ready",
+      "storage-key": "Storage key",
+      "storage-key-description": "AES-256 key that encrypts personal API keys and saved conversations. If it is lost or replaced, what is stored can no longer be read.",
+      "title": "Personal providers"
+    },
+    "provider": {
+      "api-key": "API key",
+      "api-key-cloud": "Stored encrypted by Grafana; never shown to users",
+      "api-key-ollama": "Only for an authenticating proxy",
+      "base-url": "Base URL",
+      "base-url-cloud": "Optional; empty uses the public API",
+      "base-url-error": "Use an http:// or https:// URL",
+      "base-url-ollama": "Required, e.g. http://192.168.1.50:11434",
+      "enabled": "Enabled",
+      "hint-key": "Enter the API key to load the models",
+      "hint-url": "Enter the base URL to load the models",
+      "id": "ID",
+      "kind": "Provider",
+      "min-role": "Minimum role",
+      "name": "Name",
+      "remove": "Remove",
+      "test": "Test",
+      "test-tooltip": "Tests the saved configuration"
+    },
+    "role": {
+      "admin": "Admin",
+      "editor": "Editor",
+      "viewer": "Viewer"
+    },
+    "save": "Save configuration",
+    "save-error": "Cannot save",
+    "saving": "Saving…",
+    "storage": {
+      "description": "Needed for personal providers and for saved conversations.",
+      "title": "Encrypted storage"
+    },
+    "test": {
+      "failed": "Failed: {{error}}",
+      "ok_one": "OK: {{count}} model",
+      "ok_other": "OK: {{count}} models",
+      "running": "Testing…"
+    },
+    "tools": {
+      "add-to-dashboard": "Prepare new panels for existing dashboards (the user confirms each change)",
+      "adds-own": "Saved with the permissions of the user, as a new version of the dashboard. Each new panel is a copy of a panel the user can read, or a PromQL or LogQL query",
+      "create-dashboard": "Prepare new dashboards (the user confirms each one)",
+      "creates-own": "Saved with the permissions of the user, in a folder \"{{folder}} - user name\" that only that user and administrators can open",
+      "data-to-cloud": "Allow data tools with cloud providers",
+      "data-to-cloud-description": "When off, metric, log and alert tools are only offered with models that run on your own Ollama server. The cloud models of Ollama count as cloud. Dashboard and data source metadata tools are always offered when enabled.",
+      "description": "Tools only read, and run in the user's browser with the user's own Grafana permissions. Their results are sent to the selected AI provider. The last three prepare something that only the user's click saves.",
+      "edit-panel": "Prepare changes to panels of existing dashboards (the user confirms each change)",
+      "edits-own": "Saved with the permissions of the user, as a new version of the dashboard. Only title, description, kind of chart, unit, thresholds, and a query that is PromQL or LogQL",
+      "get-dashboard": "Read dashboard structure (panels and queries)",
+      "get-panel-data": "Read the values of dashboard panels (any data source)",
+      "investigate": "Investigate alerts and errors (follows alert, logs and traces)",
+      "list-alert-rules": "List alert rules and their state",
+      "list-dashboards": "List dashboards",
+      "list-datasources": "List data sources",
+      "list-metrics": "List metric and label names (Prometheus and Loki)",
+      "min-role": "Minimum role",
+      "min-role-description": "The lowest role that gets this from the assistant. It does not give permissions: Grafana still decides what each user may save.",
+      "no-values": "It can find dashboards and describe their panels, but not answer questions such as \"how much CPU is in use?\". Enable \"Read the values of dashboard panels\" for that.",
+      "no-values-title": "The assistant cannot read values yet",
+      "query-loki": "Write and run Loki queries (log lines)",
+      "query-prometheus": "Write and run Prometheus queries",
+      "sends-data": "Sends data to the provider",
+      "title": "Grafana tools"
+    },
+    "validate": {
+      "default-not-allowed": "Provider \"{{id}}\": the default model must be one of the allowed models.",
+      "duplicate": "Duplicate provider ID \"{{id}}\".",
+      "id": "Provider ID \"{{id}}\" must use lowercase letters, digits and hyphens (max 40).",
+      "name": "Provider \"{{id}}\" needs a name.",
+      "ollama-url": "Provider \"{{id}}\" (Ollama) needs a base URL."
+    }
+  },
+  "dashboard": {
+    "create": "Create dashboard",
+    "delete": "Delete dashboard",
+    "delete-body": "Delete \"{{title}}\" for everyone? Changes made to it in Grafana are lost too.",
+    "delete-confirm": "Delete",
+    "error": {
+      "delete-forbidden": "You may not delete \"{{title}}\".",
+      "folder-create": "You may not create folders in Grafana, so your folder \"{{folder}}\" could not be created. Ask an administrator for the permission to create folders.",
+      "folder-private": "Your folder \"{{folder}}\" could not be made private, so nothing was saved. Ask an administrator to check its permissions.",
+      "moved": "\"{{title}}\" was moved to another folder. Delete it there if you no longer need it.",
+      "save-forbidden": "You may not create dashboards in the folder \"{{folder}}\".",
+      "stale": "This draft no longer matches Grafana, or you cannot read part of it. Ask the assistant to prepare it again. ({{detail}})"
+    },
+    "open": "Open dashboard",
+    "own-folder-note": "Goes to your folder \"{{folder}}\": only you and administrators can open it.",
+    "panel": {
+      "copy": "copy of {{source}}",
+      "empty": "no data in the last hour",
+      "query": "Query"
+    },
+    "preview": {
+      "chart": "Chart of {{title}}",
+      "empty": "No data in this time range.",
+      "error": "The preview of this panel could not be loaded.",
+      "hide": "Hide charts",
+      "loading": "Loading the preview…",
+      "plain": "Shown as rows: Grafana could not draw this panel here. The dashboard will show it as usual.",
+      "rows": "Data of {{title}}",
+      "show": "Show charts",
+      "unavailable": "The preview could not be drawn."
+    },
+    "state": {
+      "created": "Created",
+      "draft": "Preview, not created yet"
+    },
+    "temporary-note": "This conversation is temporary. Save it to find this dashboard from it later.",
+    "version-message": "Created with Ark AI Assistant"
+  },
+  "error": {
+    "admin-only": "Only an administrator can do this.",
+    "choose-model": "Choose a model.",
+    "concurrent": "Another answer of yours is still running. Wait for it, or stop it.",
+    "conversation-gone": "This conversation was deleted, or it was never saved completely. You can delete it from the list.",
+    "conversation-size": "This conversation is too long to be saved. Start a new one.",
+    "grafana-denied": "Grafana denied it: your user has no permission for this.",
+    "grafana-missing": "Grafana did not find it. It may have been deleted, or you cannot see it.",
+    "history-full": "Your history is full (limit: {{total}}). Delete old conversations to save new ones.",
+    "internal": "The assistant failed. An administrator can find the cause in the Grafana log.",
+    "key-again": "The address changed. Enter the API key again.",
+    "key-required": "This provider needs an API key.",
+    "key-to-list": "Enter the API key to list the models.",
+    "model-not-allowed": "The administrator does not allow this model for this provider.",
+    "name": "Enter a name of up to 100 characters.",
+    "network": "Grafana did not answer. Try again in a moment, and check your connection if it goes on.",
+    "no-key": "This provider has no API key yet.",
+    "no-role": "Your user has no role in this organization, so it cannot use the assistant.",
+    "ollama-host": "The administrator does not allow this Ollama address.",
+    "ollama-url": "Ollama needs a base URL.",
+    "other-user": "Another user is signed in in this browser now, or your login was changed. If it is another user, sign in again in another tab and try again here. If your login was changed, copy what you need before you reload the page: what is not saved is lost.",
+    "personal-not-ready": "Personal providers cannot be used now: the storage of the plugin is not ready. Ask an administrator.",
+    "personal-off": "The administrator turned off personal providers.",
+    "provider": "The AI provider answered with an error: {{detail}}",
+    "provider-gone": "This provider no longer exists. Choose another one.",
+    "provider-unreadable": "This provider cannot be opened: the storage key of the plugin or your login was changed. Enter its API key again under \"My providers\".",
+    "providers-full": "You already have {{total}} providers. Delete one to add another.",
+    "rate": "Too many questions in one minute. Wait a moment and try again.",
+    "saving-off": "The administrator turned off saving conversations. What was saved before is still in your history.",
+    "session": "Your session has ended. Sign in to Grafana again.",
+    "settings-unreadable": "The plugin settings cannot be read, so nothing can be saved or opened. The first message on the configuration page of the plugin says what is wrong.",
+    "sign-in-to-save": "Sign in to Grafana with a user of your own to save anything.",
+    "storage-conflict": "This was changed in another window. Try again.",
+    "storage-key-invalid": "The storage key is not valid: it must be 32 bytes in base64. Until it is corrected, nothing can be saved or opened. If the key comes from a provisioning file, correct it there and restart Grafana. If not, press \"Replace key\" and save.",
+    "storage-key-missing": "The plugin has no storage key, so nothing can be saved or opened. If it had one before, look for \"Failed to decrypt\" in the Grafana log first: Grafana may be unable to read it only for now, and a new key makes what is stored unreadable.",
+    "storage-not-ready": "Conversations cannot be saved or opened now: the storage of the plugin is not ready. Ask an administrator.",
+    "storage-refused": "Grafana refused access to your data. Your session may have ended, or somebody signed in as another user in this browser. Sign in again in another tab, then come back and try again: reloading this page loses what is not saved.",
+    "storage-size": "This is too large to be saved. Start a new conversation.",
+    "too-large": "This conversation is too long to be sent. Start a new one.",
+    "user-storage": "Grafana could not read or change your data (HTTP {{status}}). Try again in a moment. If it goes on, tell an administrator."
+  },
+  "history": {
+    "back": "Back to the conversation",
+    "cancel": "Cancel",
+    "dashboards": "dashboards: {{total}}",
+    "delete": "Delete conversation",
+    "delete-both": "Delete conversation and dashboards",
+    "delete-dashboards": "These dashboards were created in it. Select the ones to delete too, for everyone:",
+    "delete-edited": "Was edited after it was created.",
+    "delete-failed": "The deletion did not finish",
+    "delete-moved": "Was moved to another folder, so it stays.",
+    "delete-named": "Delete conversation: {{title}}",
+    "delete-no-access": "You cannot access it, so it stays.",
+    "delete-question": "Delete \"{{title}}\" from your history?",
+    "delete-stays-open": "It stays on screen as a temporary conversation until you leave it.",
+    "delete-unlisted": "Dashboards that were created in it cannot be listed here. They stay in Grafana.",
+    "delete-unreadable": "This conversation can no longer be opened. Delete it?",
+    "empty": "No saved conversations yet. Turn on \"Save conversation\" in a conversation to find it here later.",
+    "error": "The history could not be read",
+    "none": "You have no saved conversations.",
+    "open-error": "The conversation could not be opened",
+    "saving-off": "The administrator turned off saving. What you saved before can still be opened and deleted.",
+    "unreadable": "Cannot be opened: the storage key of the plugin or your login was changed.",
+    "untitled": "Untitled"
+  },
+  "models": {
+    "allowed": {
+      "description": "Empty allows every model of the provider",
+      "label": "Allowed models",
+      "placeholder": "All models"
+    },
+    "default": {
+      "description": "Used when the user does not pick one",
+      "label": "Default model",
+      "placeholder": "Select or type a model"
+    },
+    "empty": "The provider returned no models. You can still type a model ID.",
+    "error": "Could not list models: {{error}}",
+    "loading": "Loading models…"
+  },
+  "provider-url": {
+    "plain-http": "This address starts with http://, so questions, answers and the API key travel without encryption. Use it only inside a network you trust."
+  },
+  "providers": {
+    "add": "Add provider",
+    "card": {
+      "delete": "Delete",
+      "edit": "Edit",
+      "key-set": "key set",
+      "no-key": "no key",
+      "no-model": "no default model",
+      "test": "Test",
+      "unusable": "Cannot be used: the storage key of the plugin was replaced. Edit this provider and enter its API key again."
+    },
+    "delete": {
+      "failed": "The deletion did not finish",
+      "not-revoked": "Deleting it here does not revoke its API key. If you no longer need the key, revoke it at the AI service.",
+      "question": "Delete \"{{name}}\" from your providers?",
+      "title": "Delete provider"
+    },
+    "description": "Providers with API keys of your own, which other users cannot use. The keys are encrypted on the Grafana server and never shown again.",
+    "disabled": {
+      "body": "An administrator can enable them in the plugin configuration.",
+      "title": "Personal providers are disabled"
+    },
+    "edit": {
+      "allowed-hosts": "Allowed hosts: {{hosts}}",
+      "api-key": "API key",
+      "api-key-cloud": "Encrypted on the Grafana server and never shown again.",
+      "api-key-ollama": "Only if your Ollama is behind an authenticating proxy.",
+      "cancel": "Cancel",
+      "hint-key": "Enter the API key to load the models",
+      "hint-url": "Enter the Ollama URL to load the models",
+      "kind": "Provider",
+      "name": "Name",
+      "no-hosts": "The administrator has not allowed any Ollama host yet.",
+      "ollama-url": "Ollama URL",
+      "save": "Save",
+      "save-error": "Could not save",
+      "saving": "Saving…",
+      "title-add": "Add provider",
+      "title-edit": "Edit provider"
+    },
+    "error": "Error",
+    "only-delete": "What you added before is still stored. You can delete it here.",
+    "storage": {
+      "body": "The storage of the plugin is not ready. Ask an administrator.",
+      "title": "Personal provider storage is not ready"
+    },
+    "test": {
+      "failed": "Failed: {{error}}",
+      "ok_one": "OK: {{count}} model available",
+      "ok_other": "OK: {{count}} models available",
+      "running": "Testing…"
+    },
+    "title": "My providers"
+  }
+}

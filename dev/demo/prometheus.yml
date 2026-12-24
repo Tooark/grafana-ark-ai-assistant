@@ -1,0 +1,14 @@
+# Somente para o ambiente de teste (docker compose up).
+global:
+  scrape_interval: 15s
+storage:
+  tsdb:
+    # O data.mjs envia a última hora na partida, com horários mais antigos que os da coleta abaixo.
+    out_of_order_time_window: 2h
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+  - job_name: grafana
+    static_configs:
+      - targets: ['grafana:3000']

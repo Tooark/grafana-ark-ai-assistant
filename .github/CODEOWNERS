@@ -1,0 +1,47 @@
+# Code owners. GitHub asks them for a review of every pull request that
+# touches a path below. The last match wins.
+#
+# The team is listed in MAINTAINERS.md. It must have write access to this
+# repository, or GitHub reports every line as an unknown owner.
+
+# Default: anything not matched below.
+*                                 @Tooark/grafana-ark-ai-assistant-maintainers
+
+# What decides how the repository is built, checked and released. A change
+# here can publish a version or weaken a check, so it is always looked at.
+/.github/                         @Tooark/grafana-ark-ai-assistant-maintainers
+/.githooks/                       @Tooark/grafana-ark-ai-assistant-maintainers
+/.repo-policy                     @Tooark/grafana-ark-ai-assistant-maintainers
+/scripts/repo-policy.sh           @Tooark/grafana-ark-ai-assistant-maintainers
+/scripts/install-hooks.sh         @Tooark/grafana-ark-ai-assistant-maintainers
+/scripts/release.sh               @Tooark/grafana-ark-ai-assistant-maintainers
+/Magefile.go                      @Tooark/grafana-ark-ai-assistant-maintainers
+/webpack.config.ts                @Tooark/grafana-ark-ai-assistant-maintainers
+/.config/                         @Tooark/grafana-ark-ai-assistant-maintainers
+
+# Dependency manifests: every change here is a supply-chain change.
+/package.json                     @Tooark/grafana-ark-ai-assistant-maintainers
+/pnpm-lock.yaml                   @Tooark/grafana-ark-ai-assistant-maintainers
+/pnpm-workspace.yaml              @Tooark/grafana-ark-ai-assistant-maintainers
+/.npmrc                           @Tooark/grafana-ark-ai-assistant-maintainers
+/go.mod                           @Tooark/grafana-ark-ai-assistant-maintainers
+/go.sum                           @Tooark/grafana-ark-ai-assistant-maintainers
+
+# Governance and licensing.
+/LICENSE                          @Tooark/grafana-ark-ai-assistant-maintainers
+/NOTICE                           @Tooark/grafana-ark-ai-assistant-maintainers
+/SECURITY.md                      @Tooark/grafana-ark-ai-assistant-maintainers
+/CODE_OF_CONDUCT.md               @Tooark/grafana-ark-ai-assistant-maintainers
+/CONTRIBUTING.md                  @Tooark/grafana-ark-ai-assistant-maintainers
+/PRIVACY.md                       @Tooark/grafana-ark-ai-assistant-maintainers
+/MAINTAINERS.md                   @Tooark/grafana-ark-ai-assistant-maintainers
+
+# What the plugin declares to Grafana: ID, pages, extensions, minimum version.
+/src/plugin.json                  @Tooark/grafana-ark-ai-assistant-maintainers
+
+# Security-sensitive code. The backend holds the API keys and the policy; the
+# tools and the dashboard service are what reads and writes Grafana with the
+# user's session. No change here lands without a review.
+/pkg/                             @Tooark/grafana-ark-ai-assistant-maintainers
+/src/tools/                       @Tooark/grafana-ark-ai-assistant-maintainers
+/src/services/                    @Tooark/grafana-ark-ai-assistant-maintainers

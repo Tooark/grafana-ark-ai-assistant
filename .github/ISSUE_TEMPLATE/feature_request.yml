@@ -1,0 +1,87 @@
+name: 💡 Feature Request
+description: Suggest a new feature or enhancement for Ark AI Assistant
+title: 'feat: <short description>'
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to suggest an improvement! 🎉
+
+        Focus on **the problem you want to solve**, not only the proposed solution. That helps us evaluate alternatives.
+
+        Three things the plugin will not do, so we can save you the write-up: read Grafana with a service account or an admin token instead of the user's own session; let the model change Grafana without the user's click; let the model write a query for an arbitrary data source (it may write PromQL and LogQL, and run queries saved in a panel). See the rules in `CONTRIBUTING.md`.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem are you trying to solve? Who is affected (Grafana admin, dashboard editor, viewer, on-call)?
+      placeholder: 'As a <persona> using the assistant, I cannot <action>, which makes it hard to <outcome>.'
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like this to work? (Optional — happy to brainstorm together if you don't have a concrete design yet.)
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you considered and why they don't fit (or fit less well). Can the instructions for the assistant, or a tool that already exists, do it?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Most likely area
+      description: Where would this change live?
+      options:
+        - 'Chat page or assistant window'
+        - 'Configuration'
+        - 'A new AI provider, or a change to one'
+        - 'A new tool that reads Grafana, or a change to one'
+        - 'Creating or changing dashboards'
+        - 'Saved conversations'
+        - 'A new language'
+        - 'Installation, packaging, signing'
+        - 'Documentation'
+        - 'Not sure / Cross-cutting'
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria (optional)
+      description: How would you know this is "done"? Bullet points work great.
+      placeholder: |
+        - [ ] A user can ...
+        - [ ] A Viewer still cannot ...
+        - [ ] Documentation updated in ... (EN + pt-BR)
+
+  - type: textarea
+    id: extras
+    attributes:
+      label: Additional context
+      description: Mockups, references to other tools, related issues, links to Grafana or provider documentation, etc.
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I searched existing issues and confirmed this is not a duplicate.
+          required: true
+        - label: This proposal keeps Grafana being read with each user's own permissions, and changes to Grafana behind the user's click.
+          required: true
+        - label: I am willing to help implement / review this if the maintainers agree.
+          required: false

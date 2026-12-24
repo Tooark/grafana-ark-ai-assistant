@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Tooark — commit-msg hook: Conventional Commits subject, DCO sign-off and no
+# Co-Authored-By or Claude-Session line.
+# The rule lives in scripts/repo-policy.sh; CI repeats it, because
+# `git commit --no-verify` skips this hook.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+exec bash scripts/repo-policy.sh msg "$1"

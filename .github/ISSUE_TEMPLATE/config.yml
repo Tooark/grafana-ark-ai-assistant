@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Ask a question or share an idea
+    url: https://github.com/Tooark/grafana-ark-ai-assistant/discussions
+    about: How to set something up, whether a provider or model works, or what you would like to see.
+  - name: 🔒 Report a security vulnerability (private)
+    url: https://github.com/Tooark/grafana-ark-ai-assistant/security/advisories/new
+    about: Use a private GitHub Security Advisory or email security@tooark.com. Never open a public issue for a vulnerability, and never paste an API key, a token or an internal host name anywhere. See SECURITY.md for the process.
+  - name: 📘 Read the documentation
+    url: https://github.com/Tooark/grafana-ark-ai-assistant/blob/main/README.md
+    about: Installation, configuration, what each tool does and what the plugin guarantees about your permissions.
+  - name: 🤝 Read the Code of Conduct
+    url: https://github.com/Tooark/grafana-ark-ai-assistant/blob/main/CODE_OF_CONDUCT.md
+    about: We follow the Contributor Covenant 2.1. Conduct concerns can be reported privately to contact@tooark.com.

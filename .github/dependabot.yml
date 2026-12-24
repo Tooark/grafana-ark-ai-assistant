@@ -1,0 +1,151 @@
+# Dependabot for Ark AI Assistant.
+#
+# Weekly, on Monday morning (America/Sao_Paulo). Minor and patch updates are
+# grouped to keep the review load manageable; a major arrives alone, because a
+# major is a decision. The commit prefix makes every title a Conventional
+# Commit, so the pull requests pass the pr-title check untouched.
+#
+# No automerge, anywhere.
+
+version: 2
+
+updates:
+  # ---------------------------------------------------------------- GitHub Actions
+  # Moves the commit SHA the workflows pin, and the version in the comment.
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: America/Sao_Paulo
+    labels: [dependencies, github-actions]
+    commit-message:
+      prefix: 'ci'
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+
+  # ---------------------------------------------------------------- npm (pnpm lockfile)
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: America/Sao_Paulo
+    # Wait 5 days before updating to help circumvent supply chain attacks
+    cooldown:
+      default-days: 5
+      # Exclude plugin-e2e to prevent false positives with canary e2e tests
+      exclude:
+        - '@grafana/plugin-e2e'
+    labels: [dependencies, npm]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'build'
+      prefix-development: 'chore'
+      include: 'scope'
+    ignore:
+      # ESLint 10: eslint-plugin-react, which the Grafana ESLint configuration
+      # needs, does not run on it yet (its rules call an API ESLint 10 removed).
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
+      # The entry named `typescript` is the TypeScript 6.0 API package
+      # (@typescript/typescript6), which ESLint, ts-node and the type check inside
+      # the build import. `tsc` is TypeScript 7, the entry `@typescript/native`.
+      # TypeScript 7 has no such API, so the name `typescript` must not move to it.
+      - dependency-name: 'typescript'
+        versions: ['>=7.0.0']
+      # The Node.js types follow the Node.js version in .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # Grafana provides react-router at runtime (the 6.x API), whatever version
+      # is installed here. A major would only change the types the code is checked
+      # against, to ones that do not match what runs.
+      - dependency-name: 'react-router-dom'
+        update-types: ['version-update:semver-major']
+      # The five Grafana packages are of one Grafana line (13.4 today) and move
+      # together: only patches of that line are offered. Moving to another line is
+      # a decision, and one pull request moves the five. The oldest Grafana the
+      # plugin runs on is grafanaDependency in src/plugin.json, and the e2e jobs
+      # test from it to the newest release.
+      - dependency-name: '@grafana/data'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+      - dependency-name: '@grafana/i18n'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+      - dependency-name: '@grafana/runtime'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+      - dependency-name: '@grafana/schema'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+      - dependency-name: '@grafana/ui'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+    groups:
+      unit-test:
+        patterns:
+          - '@testing-library/*'
+          - 'jest*'
+          - '@types/jest'
+      eslint:
+        patterns:
+          - '@grafana/eslint-config'
+          - 'eslint*'
+          - '@typescript-eslint/*'
+          - '@stylistic/*'
+      # The five packages of one Grafana line move together (see "ignore" above).
+      grafana:
+        patterns:
+          - '@grafana/*'
+        dependency-type: 'production'
+        update-types:
+          - 'patch'
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+          - '@types/react-dom'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  # ---------------------------------------------------------------- Go (plugin backend)
+  # Only the Grafana plugin SDK is on the schedule; the rest moves with it.
+  - package-ecosystem: gomod
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: America/Sao_Paulo
+    labels: [dependencies, go]
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-name: 'github.com/grafana/grafana-plugin-sdk-go'
+        dependency-type: 'all'
+    commit-message:
+      prefix: 'build'
+      include: 'scope'
+
+  # ---------------------------------------------------------------- Docker Compose
+  # The images of the demo environment (/) and of the data sources for
+  # development (/dev).
+  - package-ecosystem: docker-compose
+    directories: ['/', '/dev']
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: America/Sao_Paulo
+    labels: [dependencies, docker]
+    commit-message:
+      prefix: 'chore'
+    ignore:
+      # The demo builds the plugin with the Node.js version in .nvmrc, like the
+      # CI. Moving to another major is a decision, and one pull request moves both.
+      - dependency-name: 'node'
+        update-types: ['version-update:semver-major']
+    groups:
+      compose-minor-patch:
+        update-types: [minor, patch]

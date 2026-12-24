@@ -1,0 +1,8 @@
+# Findings of the secret scan (Betterleaks, job "scan") that are not secrets.
+#
+# There is none here. A value that is accepted is marked on its own line with
+# "betterleaks:allow", and explained in docs/03-security.md, "Findings the
+# scanners accept". Use this file only for a finding in a commit that is already
+# in main: one fingerprint per line, commit:file:rule:line.
+#
+# A real secret is revoked, not listed: the value stays in the git history.

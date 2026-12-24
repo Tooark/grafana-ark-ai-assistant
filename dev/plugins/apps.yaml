@@ -1,0 +1,31 @@
+apiVersion: 1
+
+# SOMENTE PARA DESENVOLVIMENTO LOCAL. Nunca reutilize esta chave de
+# armazenamento em nenhum outro lugar. O Grafana reaplica este arquivo a cada
+# inicialização e substitui o jsonData, então os providers adicionados pela
+# interface se perdem quando o container reinicia. É por isso que ele não fica
+# em ../../provisioning: só o dev/docker-compose.yaml o usa.
+apps:
+  - type: 'tooark-arkaiassistant-app'
+    org_id: 1
+    org_name: 'Main Org.'
+    disabled: false
+    jsonData:
+      personalProvidersEnabled: true
+      # Habilita GET /whoami para o scripts/poc-authz.mjs.
+      diagnostics: true
+      ollamaAllowedHosts:
+        - host.docker.internal:11434
+      enabledTools:
+        - list_dashboards
+        - get_dashboard
+        - get_panel_data
+        - list_datasources
+        - list_metrics
+        - query_prometheus
+        - query_loki
+        - list_alert_rules
+        - investigate
+      providers: []
+    secureJsonData:
+      storageKey: ZGV2LW9ubHktZGV2LW9ubHktZGV2LW9ubHktZGV2LTE= # betterleaks:allow

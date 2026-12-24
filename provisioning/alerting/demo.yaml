@@ -1,0 +1,111 @@
+# Regras de alerta do ambiente de teste (docker compose up). Não há contato configurado: nenhuma mensagem é enviada.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: demo
+    folder: Ark AI Assistant demo
+    interval: 30s
+    rules:
+      # O caso para o investigate: os logs do checkout levam aos traces, e os traces ao serviço payments.
+      - uid: demo-checkout-errors
+        title: Checkout errors
+        condition: C
+        for: 0s
+        noDataState: OK
+        # Enquanto o Loki inicia, a consulta falha: isso não é um alerta.
+        execErrState: OK
+        labels:
+          severity: critical
+        annotations:
+          summary: More than 5 orders failed in the checkout in the last 10 minutes.
+          __dashboardUid__: demo-checkout
+          __panelId__: '6'
+        data:
+          - refId: A
+            queryType: instant
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: demo-logs
+            model:
+              refId: A
+              queryType: instant
+              expr: 'sum by (job) (count_over_time({job="checkout", level="error"}[10m]))'
+          - refId: C
+            relativeTimeRange: { from: 0, to: 0 }
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [5] }
+
+      # Só depende da fonte de dados TestData: dispara mesmo sem os outros containers.
+      - uid: demo-disk-full
+        title: Disk almost full
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: OK
+        labels:
+          severity: warning
+          host: db1
+        annotations:
+          summary: The volume /var/lib/postgresql of db1 is more than 90% full.
+          __dashboardUid__: demo-servers
+          __panelId__: '3'
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: demo-testdata
+            model:
+              refId: A
+              scenarioId: csv_metric_values
+              stringInput: '93,93'
+          - refId: B
+            relativeTimeRange: { from: 0, to: 0 }
+            datasourceUid: __expr__
+            model: { refId: B, type: reduce, reducer: last, expression: A }
+          - refId: C
+            relativeTimeRange: { from: 0, to: 0 }
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [90] }
+
+      - uid: demo-cpu-high
+        title: CPU high
+        condition: C
+        for: 5m
+        noDataState: OK
+        execErrState: OK
+        labels:
+          severity: warning
+        annotations:
+          summary: A server has used more than 90% of its CPU for 5 minutes.
+          __dashboardUid__: demo-servers
+          __panelId__: '1'
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: demo-testdata
+            model:
+              refId: A
+              scenarioId: csv_metric_values
+              stringInput: '41,38'
+          - refId: B
+            relativeTimeRange: { from: 0, to: 0 }
+            datasourceUid: __expr__
+            model: { refId: B, type: reduce, reducer: last, expression: A }
+          - refId: C
+            relativeTimeRange: { from: 0, to: 0 }
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [90] }

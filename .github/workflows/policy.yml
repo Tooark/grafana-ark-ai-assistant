@@ -1,0 +1,63 @@
+# =============================================================================
+# Tooark — pull request policy
+#
+# Two required checks, with the same names in every repository:
+#
+#   pr-title   the title is a Conventional Commit. With squash as the only
+#              merge method the title becomes the commit on main, and in a
+#              class A repository it is what decides the next version.
+#   dco        every commit of the pull request carries a Signed-off-by line
+#              and no Co-Authored-By or Claude-Session line. The name stays
+#              `dco`: it is a required check in the rulesets.
+#
+# The rules live in scripts/repo-policy.sh, the file the local hooks run.
+#
+# `pull_request`, never `pull_request_target`: this workflow runs code from the
+# pull request, so it must not hold a write token or a secret. The title comes
+# in through an environment variable, never interpolated into the script.
+# =============================================================================
+name: Policy
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The title is a Conventional Commit
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/repo-policy.sh title "$PR_TITLE"
+
+  dco:
+    name: dco
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      # The subject rule is skipped per commit: the pull request title becomes
+      # the subject on main. The bodies do reach main, inside the squash
+      # message, so the sign-off and the authorship rule apply to every commit.
+      - name: Every commit is signed off, with no co-author line
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: bash scripts/repo-policy.sh range --dco-only "$BASE" "$HEAD"

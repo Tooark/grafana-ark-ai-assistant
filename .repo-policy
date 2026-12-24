@@ -1,0 +1,41 @@
+# Tooark repository policy: read by the git hooks, the CI workflows and the
+# release script. KEY=VALUE, one per line; this file is data, never executed.
+
+# Release class: A semantic-release | B version file | C manual tag | D continuous deploy
+RELEASE_CLASS=B
+
+# The one command that says "this tree is good": what the ci check runs and
+# what the pre-push hook runs. For this plugin: lint (types, ESLint, Prettier,
+# go vet), tests (Jest, go test) and build (webpack, go build).
+CHECK_CMD=pnpm check
+
+# Developer Certificate of Origin on every commit (1) or not (0).
+DCO=1
+
+# Signed-off-by is the only authorship line: a commit with Co-Authored-By or
+# Claude-Session is refused. These accounts, separated by spaces, are exempt
+# from the Co-Authored-By part: GitHub writes that line itself when it
+# squashes a pull request of theirs.
+COAUTHOR_EXEMPT=dependabot[bot]
+
+# Default branch, and whether a local push straight to it is refused.
+DEFAULT_BRANCH=main
+PROTECT_DEFAULT_BRANCH=1
+
+# --- Release (classes A, B and C) --------------------------------------------
+# Where the version lives. webpack copies it into plugin.json at build time.
+VERSION_FILE=package.json
+# Only for a KEY=VALUE version file (e.g. COMPONENT_VERSION=1.2.3).
+VERSION_KEY=
+# Tag = TAG_PREFIX + version.
+TAG_PREFIX=v
+# Move vMAJOR and vMAJOR.MINOR after a release (actions and CI templates).
+FLOATING_TAGS=0
+# The release notes open with the "## [X.Y.Z]" section of this file.
+CHANGELOG_FILE=CHANGELOG.md
+# 1: GitHub appends the list of merged pull requests to the release notes.
+# 0: the notes are that section and nothing else, a copy of the changelog.
+GENERATE_NOTES=0
+
+# --- Deploy (class D) --------------------------------------------------------
+DEPLOY_CMD=

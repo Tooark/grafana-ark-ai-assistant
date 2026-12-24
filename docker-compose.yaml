@@ -1,0 +1,91 @@
+# Experimente o plugin com um comando, sem conta e sem chave ("Try it" no CONTRIBUTING.md):
+#
+#   docker compose up -d --wait
+#
+# Sobe o Grafana com o plugin, dados de demonstração e, no lugar da IA, um provider que segue um roteiro. Para
+# desenvolver, use o dev/docker-compose.yaml (pnpm server:dev).
+name: ark-ai-assistant-demo
+
+services:
+  grafana:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    # Um nome próprio, para não substituir o Grafana de desenvolvimento.
+    container_name: ark-ai-assistant-demo
+    # O endereço de um Ollama neste computador, também no Docker do Linux.
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      plugin-build:
+        condition: service_completed_successfully
+      demo-ai:
+        condition: service_healthy
+    environment:
+      # O scaffold autentica todo mundo como um Admin anônimo. Este plugin existe para respeitar as permissões de cada
+      # usuário, então o ambiente precisa de usuários de verdade: admin/admin, o padrão do Grafana, e viewer/viewer.
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_AUTH_DISABLE_LOGIN_FORM: 'false'
+      # Depois do login, abre direto no chat.
+      GF_USERS_HOME_PAGE: /a/tooark-arkaiassistant-app/chat
+      # O nível do scaffold, debug, esconde as mensagens do plugin no meio de milhares de linhas do Grafana.
+      GF_LOG_LEVEL: info
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3000/api/health']
+      interval: 5s
+      start_period: 120s
+      retries: 12
+
+  # Compila o plugin em dist/ quando ele ainda não está lá, e termina.
+  plugin-build:
+    image: node:24-alpine
+    command: sh /repo/dev/demo/build-plugin.sh
+    volumes:
+      - .:/repo
+
+  # Fala a API do Ollama, mas não tem modelo de IA: responde seguindo um roteiro.
+  demo-ai:
+    image: node:24-alpine
+    command: node /demo/ai.mjs
+    init: true
+    volumes:
+      - ./dev/demo:/demo:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:11434/api/tags']
+      interval: 2s
+      retries: 30
+
+  # Uma loja inventada com um problema para investigar: métricas, logs e traces. A cada início o demo-data envia a
+  # última hora, e por isso os três servidores guardam os dados só na memória: uma hora não se mistura com outra.
+  demo-data:
+    image: node:24-alpine
+    command: node /demo/data.mjs
+    init: true
+    volumes:
+      - ./dev/demo:/demo:ro
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command: --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --web.enable-otlp-receiver
+    tmpfs: /prometheus:mode=1777
+    volumes:
+      - ./dev/demo/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  loki:
+    image: grafana/loki:3.7.11
+    command: -config.file=/etc/loki/local-config.yaml -reporting.enabled=false
+    tmpfs: /loki:mode=1777
+  tempo:
+    image: grafana/tempo:3.1.2
+    command: -target=all -config.file=/etc/tempo.yaml
+    tmpfs: /var/tempo:mode=1777
+    volumes:
+      - ./dev/tempo.yaml:/etc/tempo.yaml:ro
+
+  # Opcional: um modelo de verdade nesta máquina. Só vale a pena com uma placa de vídeo (veja o CONTRIBUTING.md).
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama:0.40.25
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:

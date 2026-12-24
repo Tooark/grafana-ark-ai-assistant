@@ -1,0 +1,20 @@
+# O pnpm 11 e posteriores interrompem a instalação enquanto uma dependência tiver um script de instalação que não
+# esteja nem permitido nem negado. Os scripts de dependências ficam desativados para plugins (veja .npmrc), então
+# estes são negados. Os dois pacotes já trazem binários pré-compilados.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+
+# Versões corrigidas de pacotes que não vão para o pacote do plugin. O glob e o minimatch são
+# usados só por ferramentas de desenvolvimento (jest, fork-ts-checker, i18next-cli). O i18next
+# antigo é pedido pelo i18next-pseudo, mas em tempo de execução vale o i18next do próprio Grafana.
+# O parse5 é usado só pelo jsdom, nos testes. O react-router 6 é pedido pelo react-router-dom e pelo
+# @grafana/ui e não tem versão corrigida na linha 6.x; em tempo de execução vale a cópia do próprio Grafana.
+# Quem os pede ainda aceita só as versões com alerta de segurança, então a versão é forçada aqui.
+# Remova uma linha quando o pacote que pede a versão antiga for atualizado (confira com `pnpm why`).
+overrides:
+  'glob@<14.0.6': ^14.0.6
+  'minimatch@>=7.0.0 <11.0.10': ^11.0.13
+  'i18next@<26.3.4': ^26.7.2
+  'parse5@<8.1.1': ^8.1.1
+  'react-router@>=6.0.0 <7.18.3': ^7.18.3

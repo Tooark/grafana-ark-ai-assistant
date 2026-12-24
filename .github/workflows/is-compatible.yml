@@ -1,0 +1,52 @@
+# Checks that the plugin only uses Grafana APIs that exist in the newest
+# Grafana packages. Information on a pull request, not a required check.
+name: Latest Grafana API compatibility check
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: is-compatible-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compatibilitycheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # pnpm/action-setup installs the version in `packageManager` of package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Node.js environment
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build plugin
+        run: pnpm run build
+
+      - name: Find module.ts or module.tsx
+        id: find-module-ts
+        run: |
+          MODULETS="$(find ./src -type f \( -name "module.ts" -o -name "module.tsx" \))"
+          echo "modulets=${MODULETS}" >> "$GITHUB_OUTPUT"
+
+      - name: Compatibility check
+        uses: grafana/plugin-actions/is-compatible@7e6dab9577af21125b8d17f84290c18a30d653b7 # is-compatible/v1.1.1
+        with:
+          module: ${{ steps.find-module-ts.outputs.modulets }}
+          comment-pr: 'no'
+          # A report, not a gate: levitate compares the type declarations of the
+          # minimum and the latest Grafana, and a declaration that was only renamed
+          # by the bundler (`DataQuery` to `DataQuery$1` in 13.4) counts as a
+          # difference. Read the log of this job when Grafana releases a minor.
+          fail-if-incompatible: 'no'

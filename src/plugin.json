@@ -1,0 +1,92 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "app",
+  "name": "Ark AI Assistant",
+  "id": "tooark-arkaiassistant-app",
+  "backend": true,
+  "executable": "gpx_arkaiassistant",
+  "info": {
+    "keywords": [
+      "ai",
+      "assistant",
+      "llm",
+      "chat",
+      "dashboards",
+      "observability",
+      "anthropic",
+      "openai",
+      "gemini",
+      "openrouter",
+      "ollama"
+    ],
+    "description": "Chat with your dashboards, metrics, logs and alerts. Bring your own AI provider: Claude, OpenAI, Gemini, OpenRouter, Ollama or an OpenAI-compatible server. It reads Grafana with each user's own permissions.",
+    "author": {
+      "name": "Tooark",
+      "url": "https://tooark.com"
+    },
+    "links": [
+      { "name": "Documentation", "url": "https://github.com/Tooark/grafana-ark-ai-assistant#readme" },
+      { "name": "Repository", "url": "https://github.com/Tooark/grafana-ark-ai-assistant" },
+      { "name": "Raise issue", "url": "https://github.com/Tooark/grafana-ark-ai-assistant/issues" },
+      { "name": "Privacy", "url": "https://github.com/Tooark/grafana-ark-ai-assistant/blob/main/PRIVACY.md" },
+      { "name": "License", "url": "https://github.com/Tooark/grafana-ark-ai-assistant/blob/main/LICENSE" }
+    ],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "screenshots": [
+      { "name": "Chat with Grafana tools", "path": "img/screenshots/chat.png" },
+      { "name": "Dashboard prepared for the user to create", "path": "img/screenshots/dashboard-preview.png" },
+      { "name": "Panel change waiting for the user to apply", "path": "img/screenshots/panel-change.png" },
+      { "name": "Assistant window on a dashboard", "path": "img/screenshots/assistant-window.png" },
+      { "name": "Tools and minimum roles", "path": "img/screenshots/configuration-tools.png" },
+      { "name": "Provider configuration", "path": "img/screenshots/configuration-providers.png" }
+    ],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "includes": [
+    {
+      "type": "page",
+      "name": "Chat",
+      "path": "/a/%PLUGIN_ID%/chat",
+      "addToNav": true,
+      "defaultNav": true
+    },
+    {
+      "type": "page",
+      "name": "My providers",
+      "path": "/a/%PLUGIN_ID%/providers",
+      "addToNav": true,
+      "defaultNav": false
+    },
+    {
+      "type": "page",
+      "icon": "cog",
+      "name": "Configuration",
+      "path": "/plugins/%PLUGIN_ID%",
+      "role": "Admin",
+      "addToNav": true
+    }
+  ],
+  "extensions": {
+    "addedLinks": [
+      {
+        "title": "Ark AI Assistant",
+        "description": "Ask about this dashboard",
+        "targets": ["grafana/dashboard/sidebar/v1"]
+      },
+      {
+        "title": "Ask AI about this panel",
+        "description": "Ask Ark AI Assistant about this panel",
+        "targets": ["grafana/dashboard/panel/menu"]
+      }
+    ]
+  },
+  "languages": ["en-US", "pt-BR", "es-ES"],
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "uid": "demo-costs",
+  "title": "Cloud costs",
+  "description": "What the demo servers cost. Only Admins can open this dashboard.",
+  "tags": ["demo", "costs"],
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "schemaVersion": 41,
+  "panels": [
+    {
+      "id": 1,
+      "type": "bargauge",
+      "title": "Cost this month",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "demo-testdata"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "demo-testdata"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "Service,Cost\nCompute,4210\nDatabase,2380\nStorage,640\nNetwork,275"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "currencyUSD",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "values": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# =============================================================================
+# Tooark — pre-commit hook: cheap checks on what is staged.
+#
+#   1. no .env file, key file or certificate (only .env.example and the like)
+#   2. no file above MAX_FILE_KB (default 2048)
+#   3. no merge conflict marker, private key or well-known token format in the
+#      lines being added
+#
+# The full secret and dependency scan runs in CI (the scan job); this only
+# stops the mistakes that are cheap to catch before they exist in history.
+# A project adds its own checks in .githooks/pre-commit.local (lint of the
+# staged stack, for instance), which runs last.
+#
+# Skip once: git commit --no-verify
+# =============================================================================
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+MAX_FILE_KB="${MAX_FILE_KB:-2048}"
+TAB=$'\t'
+failures=0
+fail() {
+  printf 'pre-commit: %s\n' "$*" >&2
+  failures=$((failures + 1))
+}
+
+# Added, copied, modified or renamed; NUL-separated so any file name is safe.
+files=()
+while IFS= read -r -d '' file; do
+  files+=("$file")
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+[ "${#files[@]}" -gt 0 ] || exit 0
+
+for file in "${files[@]}"; do
+  case "${file##*/}" in
+    .env | .env.local | .env.production | .env.development | *.pem | *.pfx | *.p12 | id_rsa | id_ed25519)
+      fail "$file: this kind of file holds secrets and is not committed (use .env.example)"
+    ;;
+  esac
+done
+
+# One git process for every size: the answers come back in the order asked.
+i=0
+while IFS= read -r size; do
+  file="${files[$i]}"
+  i=$((i + 1))
+  case "$size" in '' | *[!0-9]*) continue ;; esac
+  if [ "$((size / 1024))" -gt "$MAX_FILE_KB" ]; then
+    fail "$file: $((size / 1024)) KB is above the ${MAX_FILE_KB} KB limit (MAX_FILE_KB=... to raise it once)"
+  fi
+done < <(printf ':%s\n' "${files[@]}" | git cat-file --batch-check='%(objectsize)')
+
+# Only the lines being added are searched, so text that is already in the
+# repository does not block an unrelated commit. awk turns the diff into
+# "file<TAB>line<TAB>text"; binary files have no added lines.
+hits="$(git diff --cached --no-color --no-ext-diff -U0 --diff-filter=ACMR |
+  awk -v tab="$TAB" '
+    /^\+\+\+ / { file = substr($0, 5); sub(/^b\//, "", file); next }
+    /^@@ / { split($3, at, ","); line = substr(at[1], 2) + 0; next }
+    /^\+/ { print file tab line tab substr($0, 2); line++ }
+  ' | grep -E \
+    -e "^[^${TAB}]*${TAB}[0-9]+${TAB}(<<<<<<<|>>>>>>>) " \
+    -e '-----BEGIN ([A-Z]+ )?PRIVATE KEY-----' \
+    -e 'AKIA[0-9A-Z]{16}' \
+    -e 'gh[pousr]_[A-Za-z0-9]{36,}' \
+    -e 'github_pat_[A-Za-z0-9_]{40,}' \
+    -e 'glpat-[A-Za-z0-9_-]{20,}' \
+    -e 'xox[baprs]-[A-Za-z0-9-]{10,}' | cut -f1,2 || true)"
+if [ -n "$hits" ]; then
+  # File and line, never the text: a secret must not end up in a terminal log.
+  while IFS="$TAB" read -r file line; do
+    fail "$file:$line: conflict marker or secret-looking text"
+  done <<<"$hits"
+fi
+
+if [ "$failures" -gt 0 ]; then
+  echo "pre-commit: $failures problem(s); nothing was committed" >&2
+  exit 1
+fi
+
+if [ -f .githooks/pre-commit.local ]; then
+  exec bash .githooks/pre-commit.local
+fi

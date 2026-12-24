@@ -1,0 +1,55 @@
+# Ambiente de desenvolvimento (pnpm server:dev): o Grafana com o plugin de dist/ e as configurações de dev/plugins,
+# sem provider e sem dados. Para só experimentar o plugin, use o docker-compose.yaml da raiz.
+name: grafana-ark-ai-assistant
+
+services:
+  grafana:
+    extends:
+      file: ../.config/docker-compose-base.yaml
+      service: grafana
+    environment:
+      # O scaffold autentica todo mundo como um Admin anônimo. Os testes de
+      # autorização precisam de usuários reais (Admin vs Viewer), por isso
+      # usa-se o formulário de login, com admin/admin, o padrão do Grafana.
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_AUTH_DISABLE_LOGIN_FORM: 'false'
+    volumes:
+      # Esta pasta no lugar de ../provisioning, que tem o ambiente de
+      # demonstração. O Grafana reaplica as configurações a cada
+      # inicialização, o que redefine as do plugin. Para manter as suas,
+      # troque o caminho por uma pasta vazia.
+      - .:/etc/grafana/provisioning:ro
+
+  # Fontes de dados reais opcionais: docker compose -f dev/docker-compose.yaml
+  # --profile demo up -d e, depois, node scripts/seed-demo-stack.mjs
+  prometheus:
+    profiles: [demo]
+    container_name: ark-demo-prometheus
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  node-exporter:
+    profiles: [demo]
+    container_name: ark-demo-node-exporter
+    image: prom/node-exporter:v1.13.1
+
+  loki:
+    profiles: [demo]
+    container_name: ark-demo-loki
+    image: grafana/loki:3.7.11
+    ports:
+      # O script de seed envia linhas de log de exemplo a partir do host.
+      - 127.0.0.1:3100:3100/tcp
+
+  tempo:
+    profiles: [demo]
+    container_name: ark-demo-tempo
+    image: grafana/tempo:3.1.2
+    command: -target=all -config.file=/etc/tempo.yaml
+    user: root
+    volumes:
+      - ./tempo.yaml:/etc/tempo.yaml:ro
+    ports:
+      # O script de seed envia traces de exemplo a partir do host.
+      - 127.0.0.1:4318:4318/tcp

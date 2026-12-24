@@ -1,0 +1,46 @@
+# As configurações do plugin no AMBIENTE DE TESTE (docker compose up). Tudo aqui é público: não use esta chave de
+# armazenamento em nenhum outro lugar. O Grafana reaplica este arquivo a cada início, e o que foi mudado na página de
+# configuração volta ao que está aqui. As configurações de desenvolvimento estão em dev/plugins.
+apiVersion: 1
+
+apps:
+  - type: tooark-arkaiassistant-app
+    org_id: 1
+    org_name: Main Org.
+    disabled: false
+    jsonData:
+      # Sem modelo de IA: segue o roteiro de dev/demo/ai.mjs.
+      providers:
+        - id: demo
+          name: Demo (scripted, no AI)
+          kind: ollama
+          baseUrl: http://demo-ai:11434
+          defaultModel: scripted-demo
+          enabled: true
+      # Para conversar com um modelo de verdade, cada um usa a sua chave em "My providers".
+      personalProvidersEnabled: true
+      ollamaAllowedHosts:
+        - demo-ai:11434
+        - ollama:11434
+        - host.docker.internal:11434
+      # Os dados deste ambiente são inventados, então podem ir para um provider de nuvem.
+      allowDataToCloud: true
+      # Uma pergunta usa de 2 a 4 requisições, e quem testa faz várias perguntas em sequência. O padrão é 20.
+      limits:
+        requestsPerMinute: 60
+      enabledTools:
+        - list_dashboards
+        - get_dashboard
+        - get_panel_data
+        - list_datasources
+        - list_metrics
+        - query_prometheus
+        - query_loki
+        - list_alert_rules
+        - investigate
+        - create_dashboard
+        - add_to_dashboard
+        - edit_panel
+    secureJsonData:
+      # Não é segredo: é a mesma chave pública de dev/plugins/apps.yaml, só para este ambiente (docs/03-security.md).
+      storageKey: ZGV2LW9ubHktZGV2LW9ubHktZGV2LW9ubHktZGV2LTE= # betterleaks:allow
