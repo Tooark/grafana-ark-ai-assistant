@@ -25,3 +25,21 @@ test('the markers of a list stay inside the answer', async ({ gotoPage, page }) 
     await expect(list).not.toHaveCSS('padding-left', '0px');
   }
 });
+
+// O estilo global do Grafana aumenta e afina o texto citado.
+test('a quoted text has the same letter as the rest of the answer', async ({ gotoPage, page }) => {
+  await scriptProvider(page.context());
+  await gotoPage(`/${ROUTES.Chat}`);
+  const question = 'the note:\n\n> quoted text';
+  await page.getByTestId(testIds.chat.input).fill(question, { timeout: 15000 });
+  await page.getByTestId(testIds.chat.send).click();
+  const quoted = page.getByTestId(testIds.chat.messages).getByRole('blockquote').getByText('quoted text');
+  await expect(quoted).toBeVisible();
+  const [quote, answer] = await quoted.evaluate((paragraph) =>
+    [paragraph, paragraph.closest('blockquote')!.parentElement!].map((element) => {
+      const { fontSize, fontWeight, lineHeight } = getComputedStyle(element);
+      return { fontSize, fontWeight, lineHeight };
+    })
+  );
+  expect(quote).toEqual(answer);
+});

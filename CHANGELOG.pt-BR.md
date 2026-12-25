@@ -35,6 +35,7 @@ A primeira versão, 0.1.0, ainda não foi lançada. Tudo o que está abaixo est�
 - Acessibilidade: a janela do assistente é um diálogo com rótulo, que recebe e devolve o foco do teclado e fecha com Escape; as respostas são anunciadas; prévias, estados de ferramentas e mensagens têm texto para leitores de tela; nenhuma violação do axe-core (WCAG 2.1 A e AA) nos dois temas.
 - Telas pequenas: o chat, a janela do assistente e a configuração cabem em uma tela de 360 px de largura; tabelas largas nas respostas rolam dentro da própria caixa.
 - As listas das respostas têm recuo, para que os marcadores e os números fiquem dentro da resposta, e um espaço abaixo delas.
+- O texto citado nas respostas tem a mesma letra do resto da resposta. Antes, ela era maior e mais fina.
 - Os erros do backend e de um dashboard preparado são mostrados no idioma do usuário.
 - Os dashboards novos vão para uma pasta do usuário, "Ark AI Assistant - <nome do usuário>", que só o usuário e os administradores conseguem abrir. A pasta é fechada antes de o dashboard ser salvo, e nada é salvo se ela não puder ser fechada.
 - **Papel mínimo** para `create_dashboard` na configuração (Editor por padrão), aplicado no backend.

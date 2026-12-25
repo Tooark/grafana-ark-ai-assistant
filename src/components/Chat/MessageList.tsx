@@ -232,8 +232,12 @@ const getStyles = (theme: GrafanaTheme2) => ({
     'ul, ol': { margin: theme.spacing(0, 0, 1.5), paddingLeft: theme.spacing(3) },
     'li + li, li > ul, li > ol': { marginTop: theme.spacing(0.5) },
     'li > p': { marginBottom: theme.spacing(0.5) },
+    // O Grafana desenha um texto citado com letra maior e mais fina, e sem espaço entre os parágrafos.
+    blockquote: { marginBottom: theme.spacing(1.5) },
+    'blockquote p': { marginBottom: theme.spacing(1), font: 'inherit' },
     // Depois das margens acima, porque vale também para um parágrafo ou uma lista dentro de um item.
     'p:last-child, li > ul, li > ol, & > ul:last-child, & > ol:last-child': { marginBottom: 0 },
+    'blockquote > :last-child, & > blockquote:last-child': { marginBottom: 0 },
     pre: { whiteSpace: 'pre-wrap' },
     // Uma tabela rola para os lados dentro da própria caixa, em vez de partir suas palavras.
     '.ark-table': { overflowX: 'auto', maxWidth: '100%', marginBottom: theme.spacing(1) },
