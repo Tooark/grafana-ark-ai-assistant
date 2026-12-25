@@ -35,6 +35,7 @@ The first version, 0.1.0, has not been released yet. Everything below is in the 
 - Accessibility: the assistant window is a labelled dialog that takes and returns the keyboard focus and closes with Escape; answers are announced; previews, tool states and messages have text for screen readers; no axe-core violation (WCAG 2.1 A and AA) in both themes.
 - Small screens: the chat, the assistant window and the configuration fit a 360 px wide screen; wide tables in answers scroll in their own box.
 - Lists in answers are indented, so bullets and numbers stay inside the answer, and have space below them.
+- Quoted text in answers has the same letter as the rest of the answer. Before, it was larger and thinner.
 - Errors of the backend and of a prepared dashboard are shown in the language of the user.
 - New dashboards go to a folder of the user, "Ark AI Assistant - <user name>", that only the user and administrators can open. The folder is closed before the dashboard is saved, and nothing is saved if it cannot be closed.
 - **Minimum role** for `create_dashboard` in the configuration (Editor by default), enforced in the backend.
