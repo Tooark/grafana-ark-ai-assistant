@@ -41,7 +41,9 @@
       { "name": "Panel change waiting for the user to apply", "path": "img/screenshots/panel-change.png" },
       { "name": "Assistant window on a dashboard", "path": "img/screenshots/assistant-window.png" },
       { "name": "Tools and minimum roles", "path": "img/screenshots/configuration-tools.png" },
-      { "name": "Provider configuration", "path": "img/screenshots/configuration-providers.png" }
+      { "name": "Global provider configuration", "path": "img/screenshots/configuration-providers.png" },
+      { "name": "Personal providers of the user", "path": "img/screenshots/my-providers.png" },
+      { "name": "Personal provider, with its key hidden", "path": "img/screenshots/my-provider-form.png" }
     ],
     "version": "%VERSION%",
     "updated": "%TODAY%"
