@@ -240,12 +240,14 @@ jobs:
             exit 1
           fi
 
+      # For the e2e jobs of this run only. Each copy takes 60 MB of the storage
+      # that the whole organization shares, so it is kept as short as possible.
       - name: Keep the plugin folder
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.metadata.outputs.plugin-id }}-${{ steps.metadata.outputs.plugin-version }}
           path: ${{ steps.metadata.outputs.plugin-id }}
-          retention-days: 5
+          retention-days: 1
 
   # The Grafana versions to test: from `grafanaDependency` in src/plugin.json
   # to the newest release.
