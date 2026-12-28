@@ -83,7 +83,7 @@ services:
   # Opcional: um modelo de verdade nesta máquina. Só vale a pena com uma placa de vídeo (veja o CONTRIBUTING.md).
   ollama:
     profiles: [ollama]
-    image: ollama/ollama:0.40.25
+    image: ollama/ollama:0.40.26
     volumes:
       - ollama:/root/.ollama
 
